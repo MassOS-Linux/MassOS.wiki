@@ -8,13 +8,13 @@ Flatpak is a universal package manager designed for distributing desktop applica
 You can install Flatpak apps graphically, using the **Software** program on MassOS, as well as via the command-line.
 ### Graphically installing Flatpak apps
 The software center on MassOS (GNOME Software) can be launched from the applications menu, or from the panel at the bottom of the screen:
-![](screenshot-software-1.png)
+![](screenshot-software1.png)
 On the first launch, it may take a few seconds to download application data. Once open, the front page of the store contains some recommended apps. You can browse through the categories, or click the search button at the top left hand corner:
-![](screenshots/software2.png)
-For example: To install VLC Media Player, we will search for it:
-![](screenshots/software3.png)
+![](screenshot-software2.png)
+For example: To install LibreOffice, we will search for it:
+![](screenshot-software3.png)
 Now click "Install" and wait patiently. When the app is installed, it will be available from your apps list. You can also launch it by clicking the "Launch" button in the software center.
-![](screenshots/software4.png)
+![](screenshot-software4.png)
 ### Installing Flatpak apps from the terminal
 You can also install Flatpak apps from the terminal.
 
@@ -24,9 +24,9 @@ You can type the following command to install Flatpak software:
 ```
 flatpak install <name of package>
 ```
-For example, to install VLC Media Player:
+For example, to install LibreOffice:
 ```
-flatpak install org.videolan.VLC
+flatpak install org.libreoffice.LibreOffice
 ```
 To search for software, replace `install` with `search`:
 ```
