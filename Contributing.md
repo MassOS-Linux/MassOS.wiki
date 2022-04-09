@@ -1,16 +1,24 @@
 # Contributing
 We welcome contributions of all types to MassOS. This document explains some of the ways you can contribute to MassOS.
 # Ways you can contribute
-- Porting MassOS to other platforms (e.g. i386, ARM).
-- Porting software to MassOS which people might want.
+- Porting MassOS to other architectures (e.g. i386, ARM).
+- Porting large software to MassOS which people might want, such as alternative desktop environments.
 - Finding and reporting [issues](https://github.com/MassOS-Linux/MassOS/issues).
 - Even better: Fixing issues that people have reported.
 - Writing documentation for the MassOS wiki.
+- Translating MassOS and the documentation into your native language.
 
 # Guidelines for contributions
 Please try to follow these guidelines when contributing to MassOS:
 ## General guidelines
 - Only send modify and send pull requests to the **development branch**. We won't accept pull requests to the main branch.
+
+## Adding software to MassOS
+These requirements apply to both feature requests and pull requests:
+
+- As stated in the [license](https://github.com/MassOS-Linux/MassOS/blob/main/LICENSE), we will only add software to MassOS that is either in the public domain, or under a GPL-compatible license. We will not accept non-free programs or programs licensed under GPL-incompatible licenses such as the CDDL.
+- As an exception to the above, some non-free firmware will be accepted. Read [MassOS and Free Software](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-and-Free-Software) for more information.
+- If you modify the build system to add software, please read the "Build system" section below.
 
 ## Build system
 Modifying the build system is the best way to add extra packages to MassOS. The build system is made up of the following files:
