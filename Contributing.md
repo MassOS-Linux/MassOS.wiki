@@ -29,9 +29,11 @@ Modifying the build system is the best way to add extra packages to MassOS. The 
 - `stage2.sh`: Sets up a chroot environment, calls `build-system.sh`, and creates the final rootfs tarball.
 - `build-system.sh`: Builds the full MassOS system in a chroot environment. This is the main script that will be modified when adding extra packages.
 - `patches`: A folder containing various patches for packages.
+- `builtins`: Found at `utils/builtins` in the MassOS repo or `/usr/share/massos/builtins` on a MassOS system. Lists all the default packages installed on the MassOS system.
 
 Please follow these guidelines when modifying/adding to the build system:
 
+- **Always** add your package to `utils/builtins`. Entries in this file must be in alphabetical order, lowercase, and not contain spaces (use a dash `-` instead.)
 - Keep the source URLs in alphabetical order according to the file name in `source-urls`.
 - Don't use Sourceforge download URLs; try and find a mirror instead, or ask us nicely to put the source tarball on archive.massos.org.
 - Don't put patches in `source-urls`; put them in the `patches` directory instead.
