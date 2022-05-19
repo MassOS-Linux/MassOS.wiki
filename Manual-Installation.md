@@ -85,7 +85,7 @@ When you're finished, save and close the file. It may be worth double-checking y
 ## Entering the chroot environment
 While your system has a built-in `chroot` tool, you should use `mass-chroot` from this repo. It's a wrapper around `chroot` which ensures all virtual kernel file systems are mounted correctly.
 ```
-wget -nc https://raw.githubusercontent.com/MassOS-Linux/MassOS/main/utils/mass-chroot
+wget -nc https://raw.githubusercontent.com/MassOS-Linux/MassOS/main/utils/programs/mass-chroot
 chmod 755 mass-chroot
 sudo ./mass-chroot /mnt/massos
 ```
