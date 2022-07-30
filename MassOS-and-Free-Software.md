@@ -31,15 +31,15 @@ Although we try to ensure the MassOS system remains free, there are a very few n
 **NOTE:** Irrespective of these exceptions, we do **not** desire or plan to request listing/endorsement by the GNU project.
 
 ## Firmware
-Many pieces of hardware, particularly modern wireless, sound and graphics cards, require proprietary firmware "blobs" in order to function. Without these "blobs", it will not be possible to operate these devices, which could severely hinder the use of the computer in some cases. We provide two Live ISO images for MassOS. The default one contains the non-free firmware required to operate most awkward devices, and the alternative one (with the label "-nofirmware" appended) contains no proprietary firmware. If you know your hardware doesn't require the firmware, and/or you refuse to use it, you can grab the "-nofirmware" ISO. However, please only report issues regarding hardware if you are using the image with firmware.
+Many pieces of hardware, particularly modern wireless, sound and graphics cards, require proprietary firmware "blobs" in order to function. Without these "blobs", it will not be possible to operate these devices, which could severely hinder the use of the computer in some cases. We believe that non-free firmware cannot be excluded if it is needed to be able to run free software. This firmware is part of [linux-firmware](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/), a repository which is separate to the upstream Linux kernel repository.
 
-We believe that non-free firmware cannot be excluded if it is needed to be able to run free software
+We provide two Live ISO images for MassOS. The default one contains the aforementioned firmware required to operate most awkward devices, and the alternative one (with the label "-nofirmware" appended) contains no proprietary firmware. If you know your hardware doesn't require the firmware, and/or you refuse to use it, you can grab the "-nofirmware" ISO. However, please only report issues regarding hardware if you are using the image with firmware.
 
 The core system (produced by the MassOS build system) contains no non-free firmware (this includes the rootfs tarball). Firmware is only added at the Live ISO creation stage.
 
-## Mozilla Firefox trademark issue
-**NOTE:** This issue may or may not also apply to Mozilla Thunderbird. We are currently unaware of whether it does or not.
+There are [disputed claims](https://en.wikipedia.org/wiki/Talk:Linux_kernel#Linux_is_partly_proprietary) that the upstream Linux kernel contains built in non-free firmware which is separate to the main firmware described above. Unless we are given substantial, unbiased evidence to prove these claims (e.g. a link to an upstream commit which added a non-free blob), we will continue to take the side that the kernel is free software. The Linux kernel website also describes this issue in its [FAQ](https://kernel.org/category/faq.html).
 
+## Mozilla Firefox trademark issue
 The Firefox web browser, developed by Mozilla Foundation, is free software, released under version 2 of the Mozilla Public License (MPL). Although the software is free, Mozilla enforces a separate trademark license, which outlines conditions on how the branding of "Firefox" and its logo can/cannot be used with regards to the four freedoms defined by the Free Software Foundation.
 
 The license states that binaries provided by Mozilla (which are the ones used in MassOS), as well as any other binaries produced from the unmodified Firefox sources, can be freely redistributed under the name "Firefox", and use the official Firefox logo. However, the license requires that binaries produced from modified source code must contain a different name and logo.
@@ -51,12 +51,7 @@ The small minority of programmers who want to modify Firefox will most likely be
 For these reasons, we don't consider Mozilla Firefox incompatible with the requirements for software included in MassOS by default.
 
 ## Proprietary software in Flatpak/Flathub repository
-Flathub, the default repository for Flatpak, does include some non-free programs which are installable through the `flatpak` command-line utility and display in the graphical software center, however this software is clearly marked as such, and none of it is installed by default, nor maintained by MassOS developers, and therefore we don't feel the need to remove it.
-
-## Blobs in the Linux Kernel
-Apparently, modern versions of the Linux Kernel (i.e. the versions used in MassOS releases), contain a very small amount of non-free firmware blobs as described above, which are separate to the firmware blobs included in the default MassOS Live ISO image. To us, this is a minor issue, and if this firmware was not included, hardware depending on it would cease to be operable.
-
-The GNU project have created a fork of Linux, called Linux-Libre, which has this firmware removed. At the time of writing, it is not in our plans to use this for the kernel in MassOS instead of the standard Linux kernel, however we may consider it in the future, if we are able to confirm that the firmware included in the standard MassOS ISO works with Linux-Libre as it does with standard Linux, for the people who do have hardware dependent on it and who aren't bothered about using the non-free firmware.
+Flathub, the default repository for Flatpak, does include some non-free programs which are installable through the `flatpak` command-line utility and display in the graphical software center, however this software is clearly marked as such, and none of it is installed by default, nor suggested/recommended by MassOS, and therefore we don't feel the need to remove it.
 
 # Final notes
 Although there are exceptions, which are kept due to what we think is best for the end user, MassOS is still far closer to freedom than the majority of distributions, due to our policies against non-free software in the main system packages and the fact that we do our best to use alternatives to non-free software where possible, as mentioned above.

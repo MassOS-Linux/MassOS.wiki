@@ -1,7 +1,7 @@
 # Post-Installation Guide
 This article aims to give you some information on what to do after installing MassOS and how to make the most out of your new system.
 # Installing Software
-There are multiple ways you can install software. Some of these are described in this article.
+There are multiple ways you can install software on MassOS. Some of these are described in this article.
 ## Flatpak
 Flatpak is a universal package manager designed for distributing desktop applications across a wide variety of GNU/Linux distributions. It is installed and configured by default on MassOS, making it the most convenient way to get new apps.
 
@@ -43,3 +43,14 @@ Many popular projects including Kdenlive and Krita provide AppImages on their do
 
 After downloading an AppImage file, all you have to do is make it executable, and then run it. To make an AppImage executable, simply right click the file, go to "Permissions", and check "Allow this file to run as a program".
 ![](screenshot-appimage-properties.png)
+
+Additionally, MassOS 2022.07 and newer contain `zap`, an experimental package manager for AppImages.
+## Snapd
+Since MassOS 2022.07, snapd is supported on MassOS, however it is not installed by default, due to its controversy within the GNU/Linux community.
+
+Please see the [MassOS-Snapd](https://github.com/MassOS-Linux/MassOS-Snapd) project for installation instructions (don't worry, it's pretty straightforward).
+
+After installing snapd, if you would like GUI support for installing and managing snap packages, you can install the Snap Store like this:
+```
+snap install snap-store
+```
