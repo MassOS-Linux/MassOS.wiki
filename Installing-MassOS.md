@@ -26,6 +26,8 @@ Currently, MassOS supports two desktop environments: **Xfce** and **GNOME**. **X
 
 - Designed for laptops and tablets, **GNOME** focuses on providing a modern and dynamic experience which is optimized for touchscreen devices. It makes use of the latest technologies such as [Wayland](https://wayland.freedesktop.org/), and is slightly more resource heavy than **Xfce**, so requires a reasonably powerful device to run well.
 
+A visual comparison of the two can be found [here](https://massos.org/screenshots.html).
+
 **If you are still completely unsure, we recommend trying out Xfce first, and if you don't like it, then try out GNOME instead.** The rest of this document describes how to make a bootable USB flash drive which can be used to try out MassOS without making any changes to your computer.
 
 ### Firmware
