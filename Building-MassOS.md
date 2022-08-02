@@ -42,14 +42,20 @@ The first part of the build process involves building a set of temporary bootstr
 ./stage1.sh
 ```
 
-### Build the full MassOS system:
+### Build the full core MassOS system:
 Now the temporary tools have successfully been built, you can proceed with building the full MassOS system. This must be run as root since it makes use of a chroot environment, and be aware that this is the part which will take the longest:
 ```
 sudo ./stage2.sh
 ```
 
+### Build the desktop environment:
+Now the core system is built, you can compile a desktop environment and finish the build. You once again have to run this as root, replacing `<desktop>` with a desktop environment in the `stage3` folder (see `stage3/README` for more details). Use `nodesktop` if you want a command-line only build
+```
+sudo ./stage3.sh <desktop>
+```
+
 ### Finishing up:
-When the MassOS system is completely build and finished, an output tarball labelled `massos-<VERSION>-rootfs-x86_64.tar.xz` will be created. **It is highly recommended that you change ownership of the final output tarball back to the original user. You can do this with the following command:**
+When the MassOS system is completely build and finished, an output tarball labelled `massos-<VERSION>-rootfs-x86_64-<DESKTOP>.tar.xz` will be created. **It is highly recommended that you change ownership of the final output tarball back to the original user. You can do this with the following command:**
 ```
 sudo chown $(whoami):$(whoami) massos-$(cat utils/massos-release)-rootfs-x86_64.tar.xz
 ```
