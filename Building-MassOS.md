@@ -57,6 +57,6 @@ sudo ./stage3.sh <desktop>
 ### Finishing up:
 When the MassOS system is completely build and finished, an output tarball labelled `massos-<VERSION>-rootfs-x86_64-<DESKTOP>.tar.xz` will be created. **It is highly recommended that you change ownership of the final output tarball back to the original user. You can do this with the following command:**
 ```
-sudo chown $(whoami):$(whoami) massos-$(cat utils/massos-release)-rootfs-x86_64.tar.xz
+sudo chown $(whoami):$(whoami) massos-*.tar.xz
 ```
 If you want to create a Live CD ISO image for your rootfs tarball, see the [livecd-installer](https://github.com/MassOS-Linux/livecd-installer) repository, which contains instructions on how to do that.
