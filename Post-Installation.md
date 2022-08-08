@@ -45,6 +45,56 @@ After downloading an AppImage file, all you have to do is make it executable, an
 ![](screenshot-appimage-properties.png)
 
 Additionally, MassOS 2022.07 and newer contain `zap`, an experimental package manager for AppImages.
+## Homebrew
+[Homebrew](https://brew.sh) is a ports-like distribution-agnostic package manager which supports macOS and GNU/Linux.
+### Installing Homebrew
+**NOTE**: Installing Homebrew takes around 700MB of disk space, excluding packages you might install with it later.
+
+Homebrew can be installed on MassOS by running the following command in a terminal:
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+When prompted, type your user password and press enter to perform a system-wide installation. If you are not an administrator on the system, the script will perform a local installation instead.
+![](screenshot-brew-01.png)
+
+Press enter at the next confirmation prompt, and be patient. The installation may take some time.
+![](screenshot-brew-02.png)
+
+Once the installation is finished, you'll need to set up the environment to be able to use Homebrew. If your installation is **system-wide**, run the following two commands:
+```
+/home/linuxbrew/.linuxbrew/bin/brew shellenv | sudo tee /etc/profile.d/homebrew.sh
+source /etc/profile.d/homebrew.sh
+```
+Alternatively, if your installation is **local** (not system-wide), run the following two commands:
+```
+~/.linuxbrew/bin/brew shellenv >> ~/.bashrc
+source ~/.bashrc
+```
+### Using Homebrew
+To install a package:
+```
+brew install <package-name>
+brew install docker
+```
+To update packages:
+```
+brew update
+```
+To search for a package:
+```
+brew search <search-query>
+brew search docker
+```
+To remove a package:
+```
+brew uninstall <package-name>
+brew uninstall docker
+```
+For full/complete usage details, see the following commands:
+```
+brew help
+man brew
+```
 ## Snapd
 Since MassOS 2022.07, snapd is supported on MassOS, however it is not installed by default, due to its controversy within the GNU/Linux community.
 
