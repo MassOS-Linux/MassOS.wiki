@@ -17,7 +17,7 @@ Note that this guide is dedicated to installing newer builds which use the [osin
 
 Note that, currently, we only provide experimental builds with the Xfce desktop environment. GNOME is no longer supported, and no further development on it is planned for the forseeable future. This article will no longer contain information about the differences between the two desktop environments unless development for GNOME on MassOS is resumed at any point in the future.
 
-Note also that we now include device firmware by default in MassOS ISO images, and no longer support ISO images without firmware. For more information on the rationale behind this decision, see [MassOS and Free Software](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-and-Free-Software.md).
+Note also that we now include device firmware by default in MassOS ISO images, and no longer support ISO images without firmware. For more information on the rationale behind this decision, see [MassOS and Free Software](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-and-Free-Software).
 
 # Writing the ISO to a USB flash drive
 This tutorial will show you how to use the [Etcher](https://www.balena.io/etcher/) utility to create a bootable USB flash drive using the ISO you have just downloaded. This is free software and cross-platform, so the process is very similar on Windows, macOS, and GNU/Linux.
@@ -110,4 +110,4 @@ You may freely use the live system to try out MassOS and see if it is right for 
 Remember that you must unplug the USB flash drive before attempting to boot the system again, so as to ensure you boot into your new installation, instead of accidentally restarting the live environment.
 
 # What next?
-For general information on how to make the most out of your new installation, have a look at [Post-Installation](https://github.com/MassOS-Linux/MassOS/wiki/Post-Installation). It contains information on how to do things like install software, customise your desktop, amongst other useful tips.
+For general information on how to make the most out of your new installation, have a look at [Post Installation](https://github.com/MassOS-Linux/MassOS/wiki/Post-Installation). It contains information on how to do things like install software, customise your desktop, amongst other useful tips.
