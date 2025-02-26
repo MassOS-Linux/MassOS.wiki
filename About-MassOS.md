@@ -1,17 +1,17 @@
 # About MassOS
-MassOS is a free (as in [freedom](https://www.gnu.org/philosophy/free-sw.html)) GNU/Linux operating system for laptops and desktops which is designed to be minimal and lightweight, without compromising on features.
+MassOS is an independent GNU/Linux operating system for laptops and desktops which is designed to be minimal and lightweight, without compromising on features.
 
-MassOS uses a themed Xfce desktop environment. This allows it to be lightweight on system resources while still being visually appealing and easy to use.
+MassOS, by default, uses a themed Xfce desktop environment, which allows it to be light on system resources while still being visually appealing and fully functional.
 
-Unlike the majority of GNU/Linux distributions, MassOS is **completely independent** and **built from scratch**. This means it is free from being chained down to distributions outside of our control, and doesn't have to rely on other distributions for newer versions of software.
+Unlike the vast majority of GNU/Linux distributions out there, MassOS is **completely independent** and **built from scratch**. This means it is free from being tied down to the workings and practises of existing distributions, and doesn't have to rely on other distributions to be able to provide and support newer versions of the most widely-used software on GNU/Linux systems. MassOS aims to provide the latest and greatest versions of software directly from upstream.
 
-Compared to other distributions, MassOS boasts the absolute latest and greatest in software. For example: MassOS was one of the first distributions in existence to support OpenSSL 3 and FFmpeg 5 in the official stable release (i.e. not marked as BETA/unstable).
+MassOS is also designed to be as easy and intuitive as possible to use and get familiar with, while still also providing flexibility and hackability for more experienced users of GNU/Linux operating systems. The MassOS project is also highly community-driven, and very open and welcoming to contributions.
 
-Additionally, updates for MassOS are provided once or twice a month, so your system will never become out of date. Updating is also optional, and updates are never forced on you.
+MassOS is easy to get started with. As should be familiar to users who have tried other distributions in the past, MassOS is primarily distributed and installed from live ISO images. These images can be written to removable media devices, such as USB flash drives, and booted on any computer. This allows MassOS to be tested out in a safe environment, before the decision is made to install it or not. If a full installation is desired, a [graphical installation program](https://github.com/DanielMYT/osinstallgui) is included on the live ISO image, which guides the user through the installation process, including choosing the disk to install to, as well as customising the installation as desired. The installation process is incredibly fast due to the efficiency and low footprint of the installation program.
 
-MassOS is easy to get started with. With a 2GB USB flash drive, you can use the Live ISO to try out MassOS without making any changes to your computer, and see if it's right for you before you decide to fully install it onto your PC. If you do decide to install it, you can install it alongside your current operating system, or replace it entirely.
+See [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-MassOS) for detailed information and instructions on how to try out MassOS and install it onto your computer. You can view the release notes for, and download the latest release of MassOS from the [Releases Page](https://github.com/MassOS-Linux/MassOS/releases).
 
-See [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-MassOS) for information on how to try out MassOS and install it onto your computer. You can view the release notes for, and download the latest release of MassOS from the [Releases Page](https://github.com/MassOS-Linux/MassOS/releases).
+**NOTE:** MassOS development was ceased as of **2023-01-01**, and was picked up and moved into an experimental development stage as of **2025-01-01**. The last stable release of MassOS before discontinuation was **2022.10**, however this version is now extremely outdated, and is likely filled with security holes (it may also not support newer hardware, particularly GPUs). However, some newer builds based on the recently resumed experimental development, are now made available on [this web server](https://dmassey.net/files/massos-experimental-builds/). **We recommend using these if possible.** You should also read the notes in the [changelog.md](https://github.com/MassOS-Linux/MassOS/blob/development/changelog.md) document in the main MassOS repository, which describes all the differences to be aware of compared to the older versions.
 
 ![](screenshot-massos-desktop.png)
 
