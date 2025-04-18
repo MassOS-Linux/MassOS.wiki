@@ -79,7 +79,7 @@ Save and exit the settings page, and then start up the VM. Select the default/to
 
 ![](screenshot-vmw18.png)
 
-Now proceed with the installation of MassOS as you normally would, as described in [Installing MassOS](Installing-MassOS.md). Once you've finished the installation and restarted the VM into the new installation, you will be good to go. No further setup will be needed, as MassOS has all the necessary software to support host-guest interaction features pre-installed. This means that adaptive resolution, shared clipboard, shared folders, and more, should be ready to go right out of the box. You can enter full screen mode in the VM by pressing the **Enter full screen mode** button at the top of the screen. The resolution of the VM should automatically adjust to fill your screen, for a fully immersive experience.
+Now proceed with the installation of MassOS as you normally would, as described in [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-MassOS). Once you've finished the installation and restarted the VM into the new installation, you will be good to go. No further setup will be needed, as MassOS has all the necessary software to support host-guest interaction features pre-installed. This means that adaptive resolution, shared clipboard, shared folders, and more, should be ready to go right out of the box. You can enter full screen mode in the VM by pressing the **Enter full screen mode** button at the top of the screen. The resolution of the VM should automatically adjust to fill your screen, for a fully immersive experience.
 
 # Installing MassOS on VirtualBox
 These instructions assume you already have VirtualBox installed and set up on your system. If you don't, please download the appropriate version for your OS from the [VirtualBox downloads page](https://www.virtualbox.org/wiki/Downloads). VirtualBox can be installed on a MassOS host system by choosing "Linux Distributions" followed by "All Distributions". This will download a universal `.run` installer, which can be executed from a terminal to install VirtualBox.
@@ -104,7 +104,7 @@ Start up the virtual machine and select the top/default boot option to boot the 
 
 ![](screenshot-vbox5.png)
 
-Now proceed with the installation of MassOS as you normally would, as described in [Installing MassOS](Installing-MassOS.md). Once you've finished the installation and restarted the VM into the new installation, some additional manual setup is needed to install the VirtualBox Guest Additions (GAs), which provide support for all host-guest interaction features, including shared folders, shared clipboard, adaptive resolution, and more.
+Now proceed with the installation of MassOS as you normally would, as described in [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-MassOS). Once you've finished the installation and restarted the VM into the new installation, some additional manual setup is needed to install the VirtualBox Guest Additions (GAs), which provide support for all host-guest interaction features, including shared folders, shared clipboard, adaptive resolution, and more.
 
 First, you need to eject the MassOS Live CD from the VM's virtual disc drive, if it is still inserted from when you installed the OS in the VM. Do this by accessing **Devices** from the top bar, followed by **Optical Drives**, and then select **Remove Disk From Virtual Drive**. If it gives you any warning about being unable to eject the disc, you can safely select **Force Unmount**.
 
