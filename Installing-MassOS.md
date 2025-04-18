@@ -6,11 +6,13 @@ Before installing, you may wish to read [About MassOS](https://github.com/MassOS
 **NOTE:** This guide is dedicated to installing MassOS using the Live CD ISO file. To upgrade a MassOS installation, see [Upgrading MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Upgrading-MassOS). To repair a MassOS installation, see [Repairing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Repairing-MassOS). To install MassOS manually, see [Manual Installation](https://github.com/MassOS-Linux/MassOS/wiki/Manual-Installation). To build MassOS from source, see [Building MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Building-MassOS).
 
 # System Requirements
-- A 64-bit Intel/AMD CPU (most computers from the last ~15 years have a 64-bit CPU).
-- At least 8GB of free disk space (16GB+ recommended).
-- At least 1GB of RAM (2GB+ recommended).
-- An empty flash drive of at least 4GB for the live environment and installer.
-- Minimum 1024x768 screen resolution (some programs won't display properly below this and the UI will generally be hard to use and navigate). If you are using VirtualBox or VMware, we strongly recommend enabling EFI from the VM settings, to ensure the default resolution will be large enough (and generally improve compatibility).
+- A **64-bit** Intel or AMD CPU.
+- At least **8GB** of free disk space (**16GB** recommended).
+- At least **1GB** of RAM (**2GB** recommended).
+- An empty flash drive of at least **4GB** for the live environment and installer.
+- A screen with a minimum resolution of **1024x768** (**1280x720** is also sufficient).
+
+**NOTE:** If you intend to install MassOS in a virtual machine (VM), using software such as **VMware** or **VirtualBox**, please see the complementary [MassOS on Virtual Machines](MassOS-on-Virtual-Machines.md) page. This contains detailed information on which VM software is supported, and how to correctly set up and configure the virtual machine for MassOS.
 
 # Downloading MassOS
 Note that this guide is dedicated to installing newer builds which use the [osinstallgui](https://github.com/DanielMYT/osinstallgui) graphical installer, as opposed to the older TUI-based installer. These builds are considered "experimental" and are not yet published as stable releases. However, a link to a server containing them can be found in the [changelog.md](https://github.com/MassOS-Linux/MassOS/blob/development/changelog.md) file in the MassOS repository. In any case, you want to download the file ending with the name `.iso`, which is the Live ISO image. Do not download the `.tar.xz` file, as that is the raw rootfs tarball designed for manually installing. The files ending in `.b2` are Blake-2 checksum files which can be used to verify your download.
@@ -83,7 +85,7 @@ You may freely use the live system to try out MassOS and see if it is right for 
 
 ![](screenshot-installer-disk-setup-2.png)
 
-7. You will be asked whether or not you want a swap space to be added. Swap functions as an emergency RAM backup on the disk in case the system runs out of memory. It is NOT a RAM substitute. If you have 8GB or less system RAM, or you intend to run memory-heavy applications, then swap is likely advisable. Otherwise, you may not need it.
+7. You will be asked whether or not you want a swap space to be added. Swap functions as an emergency RAM backup on the disk in case the system runs out of memory. It is NOT a RAM substitute. If you have 8GB or less system RAM, or you intend to run memory-heavy applications, then swap is advisable. If you are highly memory-constrained and have less than 4GB of RAM, you are strongly recommended to make use of swap space. Otherwise, you may not need it.
 
 ![](screenshot-installer-disk-setup-3.png)
 
