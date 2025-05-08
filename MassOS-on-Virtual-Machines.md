@@ -4,13 +4,13 @@ This article discusses, and aims to clarify, everything related to running MassO
 # Virtualization Software Support
 This table shows the current level of support MassOS has for particular VM software. It can be used as an indicator of how well MassOS runs as a guest operating system, as well as how easy it is to install and set up MassOS.
 
-Please note that the support level applies to the latest version/build of MassOS at the time of writing. The support level may differ for older releases, so you should always use the newest available version of MassOS where possible.
+**NOTE:** The support levels described here apply to the latest available version/build of MassOS at the time of writing. This same level of support may not be present in older releases or builds, so you should always try to use the newest available version of MassOS.
 
 | Software | Support Level | Installation Difficulty | Post-Installation Setup | Remarks |
 |---|---|---|---|---|
 | VMware | ✅ Fully Supported | ⚠️ Medium | ✅ Not Required | The installation process, described in detail in the **Installing MassOS on VMware** section below, is slightly more involved than we would like, as it requires using the advanced setup mode to workaround the issue of VMware incorrectly detecting the OS type from the MassOS ISO image. However, all the necessary software to allow advanced interactions with the guest system, including **open-vm-tools** and **xf86-video-vmware**, is pre-installed on MassOS, which means no further setup is required after MassOS is installed. |
 | VirtualBox | ✅ Fully Supported | ✅ Easy | ⚠️ Required | The installation process itself is fairly straightforward. However, the VirtualBox Guest Additions (GAs) are not pre-installed on MassOS, and therefore must be installed manually to enable advanced functionality and interaction between the host and the guest system. The process for installing the GAs is described, along with the main installation guide, in the **Installing MassOS on VirtualBox** section below. |
-| QEMU/KVM | ⚠️ Possibly Supported | ❌ No Guide Available | ⚠️ Possibly Required | No official guide is currently available for installing and configuring MassOS as a guest under QEMU/KVM. Some software aiming to support host-guest interaction features is pre-installed on MassOS, such as **qemu-guest-agent** and **spice-vdagent**, but it has received little (if any) official testing from the MassOS developers. We therefore strongly recommend using **VMware** or **VirtualBox** instead, if at all possible. If you are a developer or someone who is experienced with QEMU/KVM who may be able to help improve the support MassOS has (or write documentation on how to install and set up MassOS under a QEMU/KVM guest), we welcome any contributions you can make. |
+| QEMU | ⚠️ Partially Supported | ⚠️ Limited Guide Available | ⚠️ Possibly Required | A basic installation guide is provided, but it is not complete, and, at the time of writing, it may not describe the most optimal setup process or how to get advanced host-guest interaction features working. Some software aiming to support host-guest interaction features is pre-installed on MassOS, such as **qemu-guest-agent** and **spice-vdagent**, but it has received little (if any) official testing from the MassOS developers. Contributions are welcome to help improve support, either within the MassOS system itself, or by improving the documentation on QEMU in this article. |
 
 # Installing MassOS on VMware
 These instructions assume you already have VMware installed and set up on your system. If you don't, it can be downloaded from your Broadcom account portal for all platforms. For Linux hosts, including MassOS, you can simply download [this package](https://softwareupdate-prod.broadcom.com/cds/vmw-desktop/ws/17.6.3/24583834/linux/core/VMware-Workstation-17.6.3-24583834.x86_64.bundle.tar), extract the tarball, and then run the bundle file as an executable.
@@ -125,7 +125,7 @@ Right-click inside the folder, and then select **Open Terminal Here**.
 ![](screenshot-vbox9.png)
 
 Run the following command in the terminal:
-```
+```sh
 sudo ./VBoxLinuxAdditions.run
 ```
 Enter the password for your user account if prompted.
@@ -137,3 +137,33 @@ Once the installation of the Guest Additions is complete, the command execution 
 ![](screenshot-vbox11.png)
 
 You must now reboot the virtual machine (you can do this simply by typing `systemctl reboot` in the terminal, or alternatively use the graphical user interface to restart the system as normal). After doing so, all host-guest interaction features should be functional. You can make the VM full screen by pressing **RightControl+F**, and the resolution of the VM should automatically adjust to fill your screen, for a fully immersive experience.
+
+# Installing MassOS on QEMU
+**NOTE:** This guide is incomplete. In particular, it may not yet fully describe the most optimal method(s) of installing and setting up MassOS as a guest system under QEMU. It may also not yet provide details about how to get all advanced host-guest interaction features working, despite some or all of the necessary software being preinstalled on MassOS. Contributions to improve this guide are welcome.
+
+These instructions assume you already have QEMU installed. If you are on a MassOS host system, or the version of QEMU provided by your distribution is unacceptably outdated (or, simply, you don't have administrator privileges on the system to install it), you can use [DanielMYT's unofficial QEMU AppImage](https://github.com/DanielMYT/qemu-appimage), which aims to provide a complete and up-to-date version of QEMU that is fully portable and should run on almost any reasonably modern GNU/Linux distribution.
+
+First, you need to create a virtual HDD image for the QEMU virtual machine. This can be done using the `qemu-img` utility:
+```sh
+qemu-img create -f qcow2 MassOS.qcow2 40G
+```
+You are free to replace `MassOS` with whichever name you want, and `40G` with whichever size you want the image to be. Note, however, that QCOW2 images do not allocate their full size by default - rather, their size on disk dynamically grows as data is written to the virtual HDD image. This means you can, for example, allocate `100G` or more, and that space will only be taken up on disk once you actually write 100GiB of data to the virtual HDD from the VM.
+
+**NOTE:** If you are using the QEMU AppImage, as described above, the `qemu-img` utility is included as an executable in the AppImage. To run it, you must set the `APPIMAGE_EXE` environment variable, like follows:
+```sh
+APPIMAGE_EXE=qemu-img ./qemu-X.Y.Z-x86_64.AppImage create -f qcow2 MassOS.qcow2 40G
+```
+You also need to obviously replace `X.Y.Z` with the actual AppImage version.
+
+Now you can launch the QEMU program to start the VM (again, you must replace `/path/to/massos.iso` with the exact full path to the MassOS ISO image, and its correct filename):
+```sh
+# Normal installation
+qemu-system-x86_64 -enable-kvm -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+# AppImage (qemu-system-x86_64 is the default executable in the AppImage)
+./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+```
+In the above command `-m 4G` is used to set the VM's RAM size to 4GiB. You can set this higher if your machine has enough available RAM. Similarly, `-smp 2` is used to set the number of CPU threads that the VM can use. You can set more if your system's CPU has more available threads, but we generally wouldn't recommend setting the value less than 2.
+
+**NOTE:** The `-vga qxl` option in the above command is used to ensure QEMU uses **QXL** for its emulated graphics adapter. From the testing done by the MassOS developers, this has been found to provide the best compatibility and overall experience. The decision has therefore been made to recommend it, as demonstrated in the above command. If you instead want to use a different virtual graphics adapter, you can pass the `-h` option to QEMU to see all possible command-line arguments, including those which can be passed to the `-vga` option. However, you must **NOT** omit the `-vga` option entirely, as this will cause QEMU to use an internal fallback graphics adapter which has no acceleration whatsoever.
+
+One the MassOS Live CD environment is booted, you should proceed with the installation of MassOS as you normally would, as described in [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-MassOS). Once the system is installed, you may optionally remove the `-cdrom /path/to/massos.iso` parameter from the launch command above for subsequent boots. The preinstalled software, including **qemu-guest-agent** and **spice-vdagent**, should be running automatically to enable host-guest interaction features.
