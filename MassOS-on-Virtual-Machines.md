@@ -10,7 +10,7 @@ This table shows the current level of support MassOS has for particular VM softw
 |---|---|---|---|---|
 | VMware | ✅ Fully Supported | ⚠️ Medium | ✅ Not Required | The installation process, described in detail in the **Installing MassOS on VMware** section below, is slightly more involved than we would like, as it requires using the advanced setup mode to workaround the issue of VMware incorrectly detecting the OS type from the MassOS ISO image. However, all the necessary software to allow advanced interactions with the guest system, including **open-vm-tools** and **xf86-video-vmware**, is pre-installed on MassOS, which means no further setup is required after MassOS is installed. 3D acceleration fully works. |
 | VirtualBox | ✅ Fully Supported | ✅ Easy | ⚠️ Required | The installation process itself is fairly straightforward. However, the VirtualBox Guest Additions (GAs) are not pre-installed on MassOS, and therefore must be installed manually to enable advanced functionality and interaction between the host and the guest system. The process for installing the GAs is described, along with the main installation guide, in the **Installing MassOS on VirtualBox** section below. 3D acceleration fully works. |
-| QEMU | ⚠️ Partially Supported | ⚠️ Limited Guide Available | ⚠️ Possibly Required | A basic installation guide is provided, but it is not complete, and, at the time of writing, it may not describe the most optimal setup process or how to get all advanced host-guest interaction features working. Some software aiming to support host-guest interaction features is pre-installed on MassOS, such as **qemu-guest-agent** and **spice-vdagent**, but it has received little (if any) official testing from the MassOS developers. 3D acceleration works with **Virtio**, as described in the guide, however it may not be fully stable and bug-free. Contributions are welcome to help improve support, either within the MassOS system itself, or by improving the documentation on QEMU in this article. |
+| QEMU | ⚠️ Partially Supported | ⚠️ Medium | ⚠️ Possibly Required | A basic installation guide is provided, but it is not complete, and, at the time of writing, it may not describe the most optimal setup process or how to get all advanced host-guest interaction features working. Some software aiming to support host-guest interaction features is pre-installed on MassOS, such as **qemu-guest-agent** and **spice-vdagent**, but it has received little (if any) official testing from the MassOS developers. 3D acceleration works with **Virtio**, as described in the guide, however it may not be fully stable and seamless to use. Contributions are welcome to help improve support, either within the MassOS system itself, or by improving the documentation on QEMU in this article. |
 
 # Installing MassOS on VMware
 These instructions assume you already have VMware installed and set up on your system. If you don't, it can be downloaded from your Broadcom account portal for all platforms. For Linux hosts, including MassOS, you can simply download [this package](https://softwareupdate-prod.broadcom.com/cds/vmw-desktop/ws/17.6.3/24583834/linux/core/VMware-Workstation-17.6.3-24583834.x86_64.bundle.tar), extract the tarball, and then run the bundle file as an executable.
@@ -155,22 +155,69 @@ APPIMAGE_EXE=qemu-img ./qemu-X.Y.Z-x86_64.AppImage create -f qcow2 MassOS.qcow2 
 ```
 You also need to obviously replace `X.Y.Z` with the actual AppImage version.
 
-Now you can launch the QEMU program to start the VM (again, you must replace `/path/to/massos.iso` with the exact full path to the MassOS ISO image, and its correct filename):
+## Basic Installation on QEMU
+This section describes how to set up a basic installation on QEMU. For UEFI boot and 3D acceleration support, please see the relevant sections below.
+
+You can launch the QEMU program to start the VM (again, you must replace `/path/to/massos.iso` with the exact full path to the MassOS ISO image, and its correct filename):
 ```sh
 # Normal installation
 qemu-system-x86_64 -enable-kvm -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 # AppImage (qemu-system-x86_64 is the default executable in the AppImage)
 ./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 ```
-In the above command `-m 4G` is used to set the VM's RAM size to 4GiB. You can set this higher if your machine has enough available RAM. Similarly, `-smp 2` is used to set the number of CPU threads that the VM can use. You can set more if your system's CPU has more available threads, but we generally wouldn't recommend setting the value less than 2.
+In the above commands `-m 4G` is used to set the VM's RAM size to 4GiB. You can set this higher if your machine has enough available RAM. Similarly, `-smp 2` is used to set the number of CPU threads that the VM can use. You can set more if your system's CPU has more available threads, but we generally wouldn't recommend setting the value less than 2.
 
-**NOTE:** The `-vga qxl` option in the above command is used to ensure QEMU uses **QXL** for its emulated graphics adapter. From the testing done by the MassOS developers, this has been found to provide the best compatibility and most stability. However, it only supports 2D acceleration. Full 3D acceleration support requires the use of **Virtio**, which can be set by removing the `-vga qxl` option, and instead passing `-device virtio-vga-gl -display sdl,gl=on`, as shown below (you will also very likely need to increase the resolution from the display settings inside the MassOS guest system):
+One the MassOS Live CD environment is booted, you should proceed with the installation of MassOS as you normally would, as described in [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-MassOS). Once the system is installed, you may optionally remove the `-cdrom /path/to/massos.iso` parameter from the launch command above for subsequent boots. The preinstalled software, including **qemu-guest-agent** and **spice-vdagent**, should be running automatically to enable host-guest interaction features.
+
+## UEFI-Based Installation on QEMU
+This section describes how to use **OVMF** with QEMU, to allow the QEMU system to boot in UEFI instead of Legacy BIOS mode. This can provide a more stable and seamless experience, particularly when it comes to getting 3D acceleration working (see below).
+
+First, you need to obtain a build of **OVMF** - both the firmware itself, and the UEFI variables cache. The easiest way to obtain **OVMF** is to download nightly builds from [here](https://github.com/osdev0/edk2-ovmf-nightly/releases). You want to download both the files named `ovmf-code-x86_64.fd` and `ovmf-vars-x86_64.fd`, as shown in the image below.
+
+![](screenshot-qemu-uefi1.png)
+
+These files should be placed in an easily accessible location - but the easiest place to put them is in the same folder as your VM folder, i.e., the one containing your QCOW2 HDD image.
+
+![](screenshot-qemu-uefi2.png)
+
+Now re-run the QEMU launch command, with modified arguments to make it boot in UEFI mode using our newly provided **OVMF** binaries:
+```sh
+# Normal installation (UEFI).
+qemu-system-x86_64 -enable-kvm -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+# AppImage (UEFI).
+./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+```
+
+Please see the details in the previous section regarding the other command-line arguments, and proceeding with the installation.
+
+## 3D Graphics Acceleration on QEMU
+The `-vga qxl` option in the above commands is used to ensure QEMU uses **QXL** for its emulated graphics adapter. From the testing done by the MassOS developers, this has been found to provide the best compatibility and most stability. However, it only supports 2D acceleration. Full 3D acceleration support requires the use of **Virtio**, which can be set by removing the `-vga qxl` option, and instead passing `-device virtio-vga-gl -display sdl,gl=on`, as shown below (you may also need to increase the resolution from the display settings inside the MassOS guest system):
 ```sh
 # Normal installation for 3D acceleration.
 qemu-system-x86_64 -enable-kvm -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 # AppImage for 3D acceleration.
 ./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+# Normal installation for 3D acceleration (UEFI boot - see section above).
+qemu-system-x86_64 -enable-kvm -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+# AppImage for 3D acceleration (UEFI boot - see section above).
+./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 ```
-In the above command, `-display sdl,gl=on` makes QEMU use **SDL** for its GUI window instead of **GTK**. This has been chosen because it appears to provide a better experience when using **Virtio**; in particular, the window size will automatically adjust as you change the resolution from inside the guest OS on **SDL**, whereas it does not on **GTK**. If you really want to use **GTK** with the **Virtio** backend, replace `-display sdl,gl=on` in the above command with `-display gtk,gl=on`.
+In the above commands, `-display sdl,gl=on` makes QEMU use **SDL** for its GUI window instead of **GTK**. This has been chosen because it appears to provide a better experience when using **Virtio**; in particular, the window size will automatically adjust as you change the resolution from inside the guest OS on **SDL**, whereas it does not on **GTK**. If you really want to use **GTK** with the **Virtio** backend, replace `-display sdl,gl=on` in the above command with `-display gtk,gl=on`.
 
-One the MassOS Live CD environment is booted, you should proceed with the installation of MassOS as you normally would, as described in [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-MassOS). Once the system is installed, you may optionally remove the `-cdrom /path/to/massos.iso` parameter from the launch command above for subsequent boots. The preinstalled software, including **qemu-guest-agent** and **spice-vdagent**, should be running automatically to enable host-guest interaction features.
+You can test that 3D acceleration is properly working by running the following command from a terminal inside the guest:
+```
+glxinfo | grep "OpenGL renderer"
+```
+And it should display `OpenGL renderer string: virgl`, as shown in this image:
+
+![](screenshot-qemu-virtio1.png)
+
+If it instead shows `OpenGL renderer string: llvmpipe`, then it has instead fallen back to software rendering and will not properly be able to accelerate 3D graphics.
+
+If you are having trouble getting 3D acceleration to work, please firstly ensure the necessary Mesa GPU drivers for your own GPU are installed on your host system (note that MassOS already includes all GPU drivers out of the box, so this advice applies to other distributions which may not ship every GPU driver by default). You can check this by running `glxinfo | grep "OpenGL renderer"` on the host system. The output should display something that represents your GPU, such as the following:
+
+![](screenshot-qemu-virtio2.png)
+
+Again, if it displays `OpenGL renderer string: llvmpipe`, then 3D acceleration is not working on the host (therefore it won't physically be possible for it to work on the guest). The most common way to correct this problem is by installing the necessary Mesa GPU drivers if they are missing. Consult your distro's documentation or support channels if you are unsure about this.
+
+You also need to ensure that the `virglrenderer` package is installed on your host system (specifically, the `libvirglrenderer.so` library), to allow the QEMU installation on your system to be able to use it. Note that this does not apply to the QEMU AppImage, since the AppImage bundles `libvirglrenderer.so`, and the QEMU binary inside the AppImage automatically links to the bundled library. Therefore, you should only need to install the `virglrenderer` package on your host system if you are using a normal (i.e., distro-provided) version of QEMU.
