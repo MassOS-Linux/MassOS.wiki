@@ -16,3 +16,24 @@ See [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-M
 ![](screenshot-massos-desktop.png)
 
 ![](screenshot-massos-desktop-gnome.png)
+
+# MassOS Naming
+For reference, and not a hard rule, but we would still appreciate you follow this if possible.
+
+## Correct Names
+- MassOS
+- MassOS Linux
+- MassOS GNU/Linux
+- MassOS GNU+Linux
+
+## Incorrect names
+- Mass
+- Mass OS
+- Mass-OS
+
+## Notes
+- All of "Linux" and "GNU/Linux", "GNU+Linux" or neither, are acceptable appendages. The MassOS developers use no appendage for most contexts, and only use "GNU/Linux" when introducing the project, etc.
+  - The GitHub organisation is named "MassOS-Linux" because at the time no better solution was found. In retrospect, maybe we could've used something like "Project" instead, but it doesn't really matter anyway.
+- The names are case-insensitive for contexts like online messages, but please don't use something stupid like reversed capitalization or alternating uppercase and lowercase characters.
+- Although "MassOS" is not trademarked, changing the name is highly recommended for non-trivial forks/modifications, so as to avoid any possible GPL violations along the lines of misrepresentation, and the like.
+  - "Linux" is a registered trademark of Linus Torvalds in the US and possibly other countries.
