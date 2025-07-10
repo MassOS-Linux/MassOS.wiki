@@ -22,30 +22,99 @@ Note that, currently, we only provide experimental builds with the Xfce desktop 
 Note also that we now include device firmware by default in MassOS ISO images, and no longer support ISO images without firmware. For more information on the rationale behind this decision, see [MassOS and Free Software](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-and-Free-Software).
 
 # Writing the ISO to a USB flash drive
-This tutorial will show you how to use the [Etcher](https://www.balena.io/etcher/) utility to create a bootable USB flash drive using the ISO you have just downloaded. This is free software and cross-platform, so the process is very similar on Windows, macOS, and GNU/Linux.
+This section will include a tutorial demonstrating how to create a bootable USB flash drive using the ISO file you have just downloaded. Guides are provided for all major operating systems.
 
-1. Visit the [Etcher Releases Page](https://github.com/balena-io/etcher/releases/), and download the appropriate version for your operating system.
+**NOTE:** Ventoy is a solution to allow a single USB flash drive to contain multiple bootable ISO images. Please **avoid** using it if at all possible, as it is known to cause issues booting the MassOS live environment. You should instead write the MassOS ISO image directly to a USB flash drive, as described for each major operating system below.
 
-![](screenshot-etcher-releases.png)
+**NOTE:** Rufus is a Windows-only program which can be used to write an ISO image to a USB flash drive. While it can be used for MassOS ISO images, you should select **DD Image Mode** as the writing method, when prompted. Do NOT use **ISO Image Mode**, even if Rufus tells you it is recommended, as it can cause issues booting the MassOS live environment.
 
-2. Run the downloaded executable. On GNU/Linux, you will first need right click the file in the file manager, go to properties, and select "Allow this file to run as a program". Note that, some distros may not support running AppImages out of the box. If you encouter issues, ensure your system includes **FUSE2**. Ask the developers/maintainers of your distro for help if you are unsure on this.
+## Windows
+The **balenaEtcher** utility can be used to write the ISO image to a USB flash drive under Windows. Head to [the balenaEtcher website](https://etcher.balena.io), scroll down to the **Downloads** section, and then select the version for Windows.
 
-![](screenshot-appimage-properties.png)
+![](screenshot-creatingmedia-win1.png)
 
-3. Choose "Flash from file" and browse to your downloaded ISO file.
+To install the application, simply open the **EXE** file. You may be prompted to run it as administrator. The application will install and start automatically. To run it on subsequent occasions, it will be in your list of applications in the Windows start menu.
 
-![](screenshot-etcher-1.png)
+![](screenshot-creatingmedia-win2.png)
 
-4. Ensure your USB flash drive is selected, then click "Flash!" to begin the write process.
+First, you must select the downloaded MassOS ISO image (shown by **1**). Then, select the USB flash drive you wish to write the image to (shown by **2**). Finally, confirm the flash by pressing the **Flash!** button (shown by **3**). Note that, after beginning the flash, you may need to approve an administrator prompt - this is normal/expected behaviour.
 
-![](screenshot-etcher-2.png)
+![](screenshot-creatingmedia-win3.png)
 
-5. Wait patiently for the write to finish. Once it has finished, close Etcher. Your USB flash drive will then be bootable, and you can proceed to "Booting the live environment".
+Wait patiently while the flash process completes.
+
+![](screenshot-creatingmedia-win4.png)
+
+After the flash completes, you can close **balenaEtcher** and disconnect the USB flash drive from the computer. It will now be ready to use - so proceed to **Booting the live environment below**.
+
+## macOS
+**NOTE:** While the ISO image can be written to a USB flash drive using any Apple Mac computer, MassOS itself can only be installed on **Intel-based** Macs. All Macs released after 2020 are based on **Apple Silicon** instead of Intel, which MassOS cannot be installed onto.
+
+The **balenaEtcher** utility can be used to write the ISO image to a USB flash drive under macOS. Head to [the balenaEtcher website](https://etcher.balena.io), scroll down to the **Downloads** section, and then select the appropriate version for your Mac.
+
+![](screenshot-creatingmedia-mac1.png)
+
+**NOTE:** We recommend downloading from a browser that **ISN'T** macOS's built-in Safari browser, so as to avoid any possible permission errors when subsequently attempting to install/run the application.
+
+To install the application, open the **DMG** file and drag the application into your applications folder as instructed.
+
+![](screenshot-creatingmedia-mac2.png)
+
+The **balenaEtcher** application will now be in your applications list. Find and open it.
+
+![](screenshot-creatingmedia-mac3.png)
+
+First, you must select the downloaded MassOS ISO image (shown by **1**). Then, select the USB flash drive you wish to write the image to (shown by **2**). Finally, confirm the flash by pressing the **Flash!** button (shown by **3**). Note that, after beginning the flash, you may need to type your user password - this is normal/expected behaviour.
+
+![](screenshot-creatingmedia-mac4.png)
+
+Wait patiently while the flash process completes.
+
+![](screenshot-creatingmedia-mac5.png)
+
+After the flash completes, you can close **balenaEtcher** and disconnect the USB flash drive from the computer. It will now be ready to use - so proceed to **Booting the live environment** below.
+
+## GNU/Linux
+As described in the guides for **Windows** and **macOS**, the **balenaEtcher** utility can also be used on **GNU/Linux**, to write an ISO image to a USB flash drive. Head to [the balenaEtcher website](https://etcher.balena.io), scroll down to the **Downloads** section, and then select the Linux version to download.
+
+![](screenshot-creatingmedia-gui1.png)
+
+Extract the contents of the downloaded **ZIP** file. The process to do this may differ depending on the desktop environment and archiving utility your system uses. In this example, right-click context menu is sufficient to extract the contents.
+
+![](screenshot-creatingmedia-gui2.png)
+
+Enter the directory containing the extracted files, and double-click on the file named `balena-etcher` to open the program.
+
+![](screenshot-creatingmedia-gui3.png)
+
+First, you must select the downloaded MassOS ISO image (shown by **1**). Then, select the USB flash drive you wish to write the image to (shown by **2**). Finally, confirm the flash by pressing the **Flash!** button (shown by **3**).
+
+![](screenshot-creatingmedia-gui4.png)
+
+Note that, after beginning the flash, you may need to type your user password - this is normal/expected behaviour.
+
+![](screenshot-creatingmedia-gui5.png)
+
+Wait patiently while the flash process completes.
+
+![](screenshot-creatingmedia-gui6.png)
+
+After the flash completes, you can close **balenaEtcher** and disconnect the USB flash drive from the computer. It will now be ready to use - so proceed to **Booting the live environment** below.
 
 # Booting the live environment.
-You'll need to restart your computer to be able to boot from your USB flash drive. To boot from the flash drive, you normally have to press a special key during startup (when you see the BIOS logo). This could be any of the following: Escape, F1, F2, F9, F10, F11, F12. If you are unsure, consult the manual for your system. If done successfully, MassOS will start up from your USB flash drive.
+You'll need to restart your computer to be able to boot from your USB flash drive. To boot from the flash drive, you normally have to press a special key during startup (when you see the BIOS logo). This could be any of the following: Escape, F1, F2, F9, F10, F11, F12. If you are unsure, consult the manual for your system. If done successfully, MassOS will either immediatey start up from your USB flash drive, or the system will show a boot menu allowing you to boot from the flash drive.
 
-**NOTE:** If you are using UEFI and the boot fails, you may need to disable secure boot in your system's firmware settings. Secure boot is a mechanism which is supposedly designed to "ensure security" by allowing only Microsoft-authorised operating systems to boot, namely Windows, as well as a few commerically-supported GNU/Linux distros such as Ubuntu and Fedora, whose bootloaders/kernels have been signed by Microsoft.
+**NOTE:** If you are using UEFI and the boot fails with a **Secure Boot Violation** or **Security Violation** error, then you will need to either disable secure boot in your system's firmware settings, or import the MassOS secure boot key into your firmware, if supported. Please see [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot) for more information on this, and instructions on how to do this process.
+
+You should be shown a bootloader menu with several different boot options for MassOS. In most cases, you will want the first entry, labelled **MassOS Live CD**. However, you may want one of the other entries, depending on your system configuration:
+
+- **No copy-to-RAM** - Choose this option if your machine has **less than 4GB of system RAM**. With this option, the live environment is not copied to the system RAM at bootup, which reduces memory usage, but comes with the caveat of requiring the USB flash drive to remain attached to the system for the entire duration of the live environment being used, and during the installation process. By contrast, the default boot option allows the flash drive to be unplugged at any point after the live system has booted, and the system will continue to run perfectly fine (including the installer).
+- **Fallback graphics** - This is a debugging option, useful only if you encouter a black screen after startup of the live environment, indicating your GPU is unsupported by MassOS. This will force the system to disable all graphics acceleration and rely only on a basic framebuffer driver which should be able to output video on any GPU, even unsupported ones. This option is equivalent to simply adding the kernel command-line parameter `nomodeset`.
+- **No copy-to-RAM + fallback graphics** - This should be self-explanatory - it is a combination of the previous two options.
+
+All the other options are not used to boot the MassOS Live CD - rather, they are general useful options to have on a bootable USB flash drive for a variety of purposes unrelated to MassOS. The MassOS Live CD includes them with the goal of providing convenience.
+
+![](screenshot-livecdbootloader.png)
 
 After the live system has booted, you'll be shown a welcome screen like this:
 
