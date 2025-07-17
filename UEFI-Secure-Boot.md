@@ -61,7 +61,11 @@ Once you are in the firmware, head to the security tab. You may first need to ac
 
 ![](screenshot-sb-ami1.png)
 
-If "Secure Boot" appears as one of the options, select it. It should descend into the submenu showed in the image below. First, you need to ensure **Secure Boot** is **ENABLED**, and enable it if it isn't. Then, you need to set the **Secure Boot Mode** to **CUSTOM**, so as to allow you to import custom certificates. Finally, enter the **Key Management** submenu. All three of these steps are demonstrated in the image below.
+If "Secure Boot" appears as one of the options, select it.
+
+![](screenshot-sb-ami1z.png)
+
+It should descend into the submenu showed in the image below. First, you need to ensure **Secure Boot** is **ENABLED**, and enable it if it isn't. Then, you need to set the **Secure Boot Mode** to **CUSTOM**, so as to allow you to import custom certificates. Finally, enter the **Key Management** submenu. All three of these steps are demonstrated in the image below.
 
 ![](screenshot-sb-ami2.png)
 
@@ -110,7 +114,9 @@ Select **Authorized Signatures (db)** again. But this time, select **Details**, 
 
 As shown in the following image, the list should display all the Microsoft-related ones which are built into the firmware to begin with, and the MassOS key should be shown alongside them (as well as, of course, any other keys you may have previously imported).
 
-The name of the certificate should match what you expect to see. For the official MassOS key, it is **Official MassOS Secure Boot Key (Daniel Massey)**. But a custom key used to sign an unofficial build will have a different name (which ideally should be descriptive, i.e., contain the real name or perhaps pseudonym of the person who compiled the custom build - check with the custom builder if you are at all in doubt).
+The name of the certificate should match what you expect to see. For the official MassOS key, it is **MassOS Project Official SB Signing 2025**. But a custom key used to sign an unofficial build will have a different name (which ideally should be descriptive, i.e., contain the real name or perhaps pseudonym of the person who compiled the custom build - check with the custom builder if you are at all in doubt).
+
+**NOTE:** The key with the name **Official MassOS Secure Boot Key (Daniel Massey)** was an official key used to sign early testing builds, but it is no longer used. We recommend removing it if you previously added it.
 
 ![](screenshot-sb-ami13.png)
 
