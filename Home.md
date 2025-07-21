@@ -1,5 +1,5 @@
 # MassOS Documentation
-Welcome to the official wiki for MassOS - a collection of high-quality documentation for the MassOS operating system which anyone can contribute to.
+Welcome to the official documentation for MassOS - a collection of high-quality and detailed articles designed to make using MassOS (as well as hacking on it) as easy to follow and understand as possible.
 
 # Getting Started
 - [About MassOS](https://github.com/MassOS-Linux/MassOS/wiki/About-MassOS) - Some information about MassOS, for those who are new to the distribution (incuding naming conventions).
@@ -8,7 +8,7 @@ Welcome to the official wiki for MassOS - a collection of high-quality documenta
 - [Upgrading MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Upgrading-MassOS) - Information on how to upgrade a MassOS system.
 
 # Useful Articles
-- [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot) - Detailed information about UEFI Secure Boot, including how to disable secure boot, and how to use MassOS if secure boot must be enabled.
+- [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot) - Detailed information about UEFI Secure Boot, including how to disable secure boot, and how to use MassOS on a secure-boot-enabled system.
 - [MassOS on Virtual Machines](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-on-Virtual-Machines) - Information about, and guides for, installing MassOS as a Virtual Machine under software such as VMware and VirtualBox.
 
 # Other Interesting Articles
