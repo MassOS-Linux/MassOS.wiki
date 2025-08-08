@@ -54,7 +54,7 @@ This script will prompt you to enter your desired **CN (Common Name)** for the s
 
 The newly key set will be placed to the `keys/secureboot/` directory of the MassOS source tree. You can save this somewhere else, so as to be able to re-use it for future builds. But **DO NOT SHARE IT**, as it contains the private signing key (`db.key`), which should never be shared with anyone. If you do want to share your secure boot signing certificates, so that users can more easily import your certificate into their UEFI firmware, then you can share all the other `db.*` files, but **DO NOT SHARE** the `db.key` file. The purpose of each `db.*` file is described in `keys/README.md` in the MassOS source tree. The certificate files, which can be shared publicly, will be embedded in the final built system (at `/usr/share/massos/certs/secureboot/`), and will be embedded in the bootable section of the Live ISO image if you create one, so that users can directly import it into their firmware from their bootable USB flash drive.
 
-If you want to utilise secure boot with MassOS on your own computer, or simply want to learn more about how MassOS implements secure boot support from the perspective of end-users, then please read the article named [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot).
+If you want to utilize secure boot with MassOS on your own computer, or simply want to learn more about how MassOS implements secure boot support from the perspective of end-users, then please read the article named [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot). You may also be interested in [taking control of your PC's secure boot environment](https://github.com/DanielMYT/secureboot-scripts).
 
 ## Retrieve the sources
 Before you can begin the compiling process of MassOS, you must first download the source tarballs of all the software which make up the MassOS system. Fortunately, this command will automatically download them all for you:
@@ -86,7 +86,7 @@ sudo ./stage2-resume-failed.sh CONFIRM_STAGE2_RESUME=YES
 If all goes well, the build should then pick up from where it left off and continue until it finishes successfully. Note that, however, in some cases, the failure could be caused by a broken dependency chain earlier in the build system, and in this case, it may be more advisable to restart the entire build process from the beginning (after fixing the problem, of course), by removing the `massos-rootfs` directory.
 
 ## Build the desktop environment
-Once the core system is built, you can compile a desktop environment and finish the build. You once again have to run this as root, replacing `<desktop>` with a desktop environment in the `stage3` folder (see `stage3/README` for more details). Use `nodesktop` if you want a command-line only build
+Once the core system is built, you can compile a desktop environment and finish the build. You once again have to run this as root, replacing `<desktop>` with a desktop environment in the `stage3` folder (see `stage3/README` for more details). Use `nodesktop` if you want a command-line only build.
 ```
 sudo ./stage3.sh <desktop>
 ```
