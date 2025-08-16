@@ -24,9 +24,7 @@ Note also that we now include device firmware by default in MassOS ISO images, a
 # Writing the ISO to a USB flash drive
 This section will include a tutorial demonstrating how to create a bootable USB flash drive using the ISO file you have just downloaded. Guides are provided for all major operating systems.
 
-**NOTE:** Ventoy is a solution to allow a single USB flash drive to contain multiple bootable ISO images. Please **avoid** using it if at all possible, as it is known to cause issues booting the MassOS live environment. You should instead write the MassOS ISO image directly to a USB flash drive, as described for each major operating system below.
-
-**NOTE:** Rufus is a Windows-only program which can be used to write an ISO image to a USB flash drive. While it can be used for MassOS ISO images, you should select **DD Image Mode** as the writing method, when prompted. Do NOT use **ISO Image Mode**, even if Rufus tells you it is recommended, as it can cause issues booting the MassOS live environment.
+For information about other common tools frequently used to create bootable USB flash drives, and why they are discouraged for use with the MassOS ISO, please see the **Notes on other bootable USB tools and solutions** section below.
 
 ## Windows
 The **balenaEtcher** utility can be used to write the ISO image to a USB flash drive under Windows. Head to [the balenaEtcher website](https://etcher.balena.io), scroll down to the **Downloads** section, and then select the version for Windows.
@@ -101,14 +99,40 @@ Wait patiently while the flash process completes.
 
 After the flash completes, you can close **balenaEtcher** and disconnect the USB flash drive from the computer. It will now be ready to use - so proceed to **Booting the live environment** below.
 
-# Booting the live environment.
+## Notes on other bootable USB tools and solutions
+
+### Rufus
+Rufus is a Windows-only program which can be used to write an ISO image to a USB flash drive. While it can be used for MassOS ISO images, you should select **DD Image Mode** as the writing method, when prompted. Do NOT use **ISO Image Mode**, even if Rufus tells you it is recommended, as it can cause issues booting the MassOS live environment.
+
+The **DD Image Mode** replicates the behaviour of every other recommended flashing program described in the OS-specific guides above, hence why it's OK to use. The **ISO Image Mode**, on the other hand, instead tries to set up the bootable USB in such a way that you can continue using the volume as a standard USB flash drive, even after the ISO image has been written. While this sounds ideal in practise, it is not recommended (or sometimes even compatible with MassOS), for the following reasons:
+
+1. When the drive is writeable and usable as a normal flash drive, even after the MassOS ISO has been written to it, the issue is that you may accidentally delete a file on the drive that is required by the MassOS boot process, which would very likely cause the boot process to fail in an obscure and hard-to-debug way.
+
+2. You may accidentally change the volume label (or Rufus may even do it by itself), which will cause the boot process to fail, as it depends on passing the expected default volume label (`MASSOS_LIVE`) as a boot parameter during the boot process (although Windows may show a longer and more descriptive name, due to reading the `autorun.inf` file, which allows the volume to display in Windows explorer with a name that differs to what it actually is).
+
+3. Rufus may set up its "helper" bootloader in such a way that makes the bootable USB flash drive incompatible with UEFI secure boot. This is not a problem unless you are using MassOS with secure boot enabled, as described in [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot). However, by simply using **DD Image Mode** instead of **ISO Image Mode**, the bootable flash drive will be compatible with UEFI secure boot as it is expected to be by default.
+
+Therefore, use Rufus with caution, and always choose **DD Image Mode** where possible.
+
+### Ventoy
+Ventoy is a solution to allow a single USB flash drive to contain multiple bootable ISO images. It has historically been known to cause issues booting the MassOS live environment, however newer MassOS builds have workarounds in place to fix Ventoy compatibility. Nonetheless, there are still specific requirements you must be aware of, and comply with, when using Ventoy to boot a MassOS ISO:
+
+1. You must copy the MassOS ISO directly to the **top-level (root) directory** of the Ventoy partition. You must **NOT** put it in a sub-directory.
+
+2. You must **NOT** change the file name of the ISO file. The file name must be kept exactly as it was when you initially downloaded the ISO file. For example: `massos-<VERSION>-livecd-x86_64-<VARIANT>.iso` (obviously `<VERSION>` and `<VARIANT>` are placeholders here).
+
+Breaking either of the above two requirements will very likely cause the MassOS live environment to fail to boot under Ventoy. Therefore, you should use Ventoy with caution, and if you are at all in doubt, please consider instead using the OS-specific methods described above to directly write the MassOS ISO image to the USB flash drive.
+
+If you want to use MassOS under Ventoy with UEFI secure boot enabled, you must ensure the Ventoy installation on the drive was configured with secure boot support. This can be done using the drop-down menus found in the Ventoy installation program. Despite the fact that Ventoy itself uses a Microsoft-signed shim bootloader, you will still need to import the MassOS secure boot certificate into your firmware, as described in [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot), in order to be able to successfully boot the MassOS live environment under UEFI secure boot. This is because, from the firmware's perspective, Ventoy's secure boot support is unrelated to MassOS's secure boot support.
+
+# Booting the live environment
 You'll need to restart your computer to be able to boot from your USB flash drive. To boot from the flash drive, you normally have to press a special key during startup (when you see the BIOS logo). This could be any of the following: Escape, F1, F2, F9, F10, F11, F12. If you are unsure, consult the manual for your system. If done successfully, MassOS will either immediatey start up from your USB flash drive, or the system will show a boot menu allowing you to boot from the flash drive.
 
 **NOTE:** If you are using UEFI and the boot fails with a **Secure Boot Violation** or **Security Violation** error, then you will need to either disable secure boot in your system's firmware settings, or import the MassOS secure boot key into your firmware, if supported. Please see [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot) for more information on this, and instructions on how to do this process.
 
 You should be shown a bootloader menu with several different boot options for MassOS. In most cases, you will want the first entry, labelled **MassOS Live CD**. However, you may want one of the other entries, depending on your system configuration:
 
-- **Copy-to-RAM** - Choose this option if your machine has **more than 4GB of system RAM**, and you are willing to wait several minutes for the live environment to boot up. This allows the live environment to be copied to the system RAM and therefore run entirely from it, thus allowing you to disconnect the USB flash drive after the system has booted, and all programs (including the installer) will still work properly. By contrast, if you use the default option, which doesn't copy to RAM, then the bootup time is shorter, but you must keep the USB flash drive connected to the system for the entire duration of you being booted into the live environment, including when running the installer. If your system is capable of using this option, and you are patient enough to wait out the prolonged boot time, then we recommend it.
+- **Copy-to-RAM** - Choose this option if your machine has **4GB or more system RAM**, and you are willing to wait several minutes for the live environment to boot up. This allows the live environment to be copied to the system RAM and therefore run entirely from it, thus allowing you to disconnect the USB flash drive after the system has booted, and all programs (including the installer) will still work properly. By contrast, if you use the default option, which doesn't copy to RAM, then the bootup time is shorter, but you must keep the USB flash drive connected to the system for the entire duration of you being booted into the live environment, including when running the installer. If your system is capable of using this option, and you are patient enough to wait out the prolonged boot time, then we recommend it.
 - **Fallback graphics** - This is a debugging option, useful only if you encouter a black screen after startup of the live environment, indicating your GPU is unsupported by MassOS. This will force the system to disable all graphics acceleration and rely only on a basic framebuffer driver which should be able to output video on any GPU, even unsupported ones. This option is equivalent to simply adding the kernel command-line parameter `nomodeset`.
 - **Copy-to-RAM + fallback graphics** - This should be self-explanatory - it is a combination of the previous two options.
 
