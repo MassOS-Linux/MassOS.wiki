@@ -110,8 +110,6 @@ The **DD Image Mode** replicates the behaviour of every other recommended flashi
 
 2. You may accidentally change the volume label (or Rufus may even do it by itself), which will cause the boot process to fail, as it depends on passing the expected default volume label (`MASSOS_LIVE`) as a boot parameter during the boot process (although Windows may show a longer and more descriptive name, due to reading the `autorun.inf` file, which allows the volume to display in Windows explorer with a name that differs to what it actually is).
 
-3. Rufus may set up its "helper" bootloader in such a way that makes the bootable USB flash drive incompatible with UEFI secure boot. This is not a problem unless you are using MassOS with secure boot enabled, as described in [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot). However, by simply using **DD Image Mode** instead of **ISO Image Mode**, the bootable flash drive will be compatible with UEFI secure boot as it is expected to be by default.
-
 Therefore, use Rufus with caution, and always choose **DD Image Mode** where possible.
 
 ### Ventoy
