@@ -6,11 +6,11 @@ Before installing, you may wish to read [About MassOS](https://github.com/MassOS
 **NOTE:** This guide is dedicated to installing MassOS using the Live CD ISO file. To upgrade a MassOS installation, see [Upgrading MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Upgrading-MassOS). To repair a MassOS installation, see [Repairing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Repairing-MassOS). To install MassOS manually, see [Manual Installation](https://github.com/MassOS-Linux/MassOS/wiki/Manual-Installation). To build MassOS from source, see [Building MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Building-MassOS).
 
 # System Requirements
-- A **64-bit** Intel or AMD CPU.
-- At least **8GB** of free disk space (**16GB** recommended).
-- At least **1GB** of RAM (**2GB** recommended).
-- An empty flash drive of at least **4GB** for the live environment and installer.
-- A screen with a minimum resolution of **1024x768** (**1280x720** is also sufficient).
+- **64-bit** Intel or AMD CPU.
+- **16GB** of disk space.
+- **2GB** of RAM.
+- **4GB** USB flash drive (for live environment and installer).
+- **1024x720** or higher screen resolution.
 
 **NOTE:** If you intend to install MassOS in a virtual machine (VM), using software such as **VMware** or **VirtualBox**, please see the complementary [MassOS on Virtual Machines](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-on-Virtual-Machines) page. This contains detailed information on which VM software is supported, and how to correctly set up and configure the virtual machine for MassOS.
 
