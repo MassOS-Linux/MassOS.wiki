@@ -18,11 +18,27 @@ In addition to the above rules, the [GitHub Acceptable Use Policy](https://docs.
 
 # Ways you can contribute
 
+- Providing a monetary donation to the project (see below), which funds future development and helps us cover hosting/maintainence costs.
 - Porting large software to MassOS which people might want, and which is not already available through Flatpak/Snap/AppImage or pre-built binaries available from the internet.
 - Finding and reporting [issues](https://github.com/MassOS-Linux/MassOS/issues). Even better, helping to fix issues that users have reported.
 - Writing documentation for the [MassOS documentation](https://github.com/MassOS-Linux/MassOS/wiki).
 - Providing assistance/support to users who are facing issues.
 - Translating MassOS and the documentation into your native language.
+
+# Monetary contributions (donations)
+The main way we accept monetary donations would be via cryptocurrency. This is the most privacy-respecting solution that does not rely on using proprietary software or services. The wallet addresses for each cryptocurrency we can receive are as follows (copy and paste them if possible, as any typos in the address may cause your money to be lost):
+
+- **Bitcoin (BTC)**: `31kGcXCjh9XjA7yGPDpN37tgDiWoj3SFBi`
+- **Etherium (ETH)**: `0x92D8255bAf19aC82b1bd2D5a29d744065E47500B`
+- **Litecoin (LTC)**: `MFgiiouxPJNCvyuEi1yYuYpBHjvf8FEJxu`
+- **Bitcoin Cash (BCH)**: `13h5iWDpnirr191a533nMj5zMHokyYV3LB`
+- **Etherium Classic (ETC)**: `0x5C64755b0Fa66aFe4eB84E4e6eEacC109bD92124`
+- **USDC (USDC)**: `0x6A21E86ee37275eA928fADD920776e23D67AFc4E`
+- **Dai (DAI)**: `0x1F34706757594A69D86b3d28B6c2D0c42F0724C1`
+
+The project as a whole does not accept payments via **PayPal** (which is a proprietary service), however the main developer personally does. If you therefore wish to donate via **PayPal**, you can use [this link](https://paypal.me/danielmassey7), whereby you can add a note to your donation stating that it is intended for the MassOS project.
+
+We greatly appreciate, and provide gratitude in advance, for any monetary donation(s) you are willing to make to the project.
 
 # Guidelines for contributions
 Please try to follow these guidelines when contributing to MassOS:

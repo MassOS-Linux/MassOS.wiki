@@ -13,7 +13,7 @@ Welcome to the official documentation for MassOS - a collection of high-quality 
 - [MassOS on Virtual Machines](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-on-Virtual-Machines) - Information about, and guides for, installing MassOS as a Virtual Machine under software such as VMware and VirtualBox.
 
 # Other Interesting Articles
-- [Contributing](https://github.com/MassOS-Linux/MassOS/wiki/Contributing) - Information about how you can contribute to all aspects of MassOS.
+- [Contributing](https://github.com/MassOS-Linux/MassOS/wiki/Contributing) - Information about how you can contribute to all aspects of MassOS (this also includes information about monetary donations).
 - [Manual Installation](https://github.com/MassOS-Linux/MassOS/wiki/Manual-Installation) - A guide on how to install MassOS manually using the rootfs tarball.
 - [Building MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Building-MassOS) - Learn about building MassOS from source.
 - [Development Branch](https://github.com/MassOS-Linux/MassOS/wiki/Development-Branch) - All about MassOS development and the development branch.
