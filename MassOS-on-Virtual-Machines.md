@@ -161,9 +161,9 @@ This section describes how to set up a basic installation on QEMU. For UEFI boot
 You can launch the QEMU program to start the VM (again, you must replace `/path/to/massos.iso` with the exact full path to the MassOS ISO image, and its correct filename):
 ```sh
 # Normal installation
-qemu-system-x86_64 -enable-kvm -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+qemu-system-x86_64 -enable-kvm -M q35 -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 # AppImage (qemu-system-x86_64 is the default executable in the AppImage)
-./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -M q35 -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 ```
 In the above commands `-m 4G` is used to set the VM's RAM size to 4GiB. You can set this higher if your machine has enough available RAM. Similarly, `-smp 2` is used to set the number of CPU threads that the VM can use. You can set more if your system's CPU has more available threads, but we generally wouldn't recommend setting the value less than 2.
 
@@ -183,9 +183,9 @@ These files should be placed in an easily accessible location - but the easiest 
 Now re-run the QEMU launch command, with modified arguments to make it boot in UEFI mode using our newly provided **OVMF** binaries:
 ```sh
 # Normal installation (UEFI).
-qemu-system-x86_64 -enable-kvm -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+qemu-system-x86_64 -enable-kvm -M q35 -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 # AppImage (UEFI).
-./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -M q35 -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -vga qxl -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 ```
 
 Please see the details in the previous section regarding the other command-line arguments, and proceeding with the installation.
@@ -194,13 +194,13 @@ Please see the details in the previous section regarding the other command-line 
 The `-vga qxl` option in the above commands is used to ensure QEMU uses **QXL** for its emulated graphics adapter. From the testing done by the MassOS developers, this has been found to provide the best compatibility and most stability. However, it only supports 2D acceleration. Full 3D acceleration support requires the use of **Virtio**, which can be set by removing the `-vga qxl` option, and instead passing `-device virtio-vga-gl -display sdl,gl=on`, as shown below (you may also need to increase the resolution from the display settings inside the MassOS guest system):
 ```sh
 # Normal installation for 3D acceleration.
-qemu-system-x86_64 -enable-kvm -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+qemu-system-x86_64 -enable-kvm -M q35 -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 # AppImage for 3D acceleration.
-./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -M q35 -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 # Normal installation for 3D acceleration (UEFI boot - see section above).
-qemu-system-x86_64 -enable-kvm -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+qemu-system-x86_64 -enable-kvm -M q35 -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 # AppImage for 3D acceleration (UEFI boot - see section above).
-./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
+./qemu-X.Y.Z-x86_64.AppImage -enable-kvm -M q35 -drive if=pflash,format=raw,readonly=on,file=ovmf-code-x86_64.fd -drive if=pflash,format=raw,file=ovmf-vars-x86_64.fd -m 4G -smp 2 -device virtio-vga-gl -display sdl,gl=on -hda MassOS.qcow2 -cdrom /path/to/massos.iso
 ```
 In the above commands, `-display sdl,gl=on` makes QEMU use **SDL** for its GUI window instead of **GTK**. This has been chosen because it appears to provide a better experience when using **Virtio**; in particular, the window size will automatically adjust as you change the resolution from inside the guest OS on **SDL**, whereas it does not on **GTK**. If you really want to use **GTK** with the **Virtio** backend, replace `-display sdl,gl=on` in the above command with `-display gtk,gl=on`.
 
