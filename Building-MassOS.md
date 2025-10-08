@@ -111,3 +111,13 @@ As with the main rootfs, the produced ISO file should automatically have its own
 ```
 sudo chown $(whoami):$(whoami) massos-*.iso{,.b2}
 ```
+
+## Sign your build with GPG
+The build system produces Blake-2 checksum files for newly produced builds automatically. These can be used to verify the integrity of the files, however, you can optionally add an additional method of verifying integrity, by signing the build with your GPG key. This guide assumes you already have a GPG signing key pair - if you don't, you can generate one by using the command `gpg --full-gen-key`, and following the prompts (you can use the default answers to most questions - but we'd recommend setting the validity period for your key as no more than 5 years). When you have a GPG key pair set up and ready to go, you can generate a GPG signature for both your rootfs image and your Live CD ISO image, via the following commands:
+```sh
+# For rootfs tarball.
+gpg --detach-sign --armor <rootfs-filename>.tar.zst
+# For Live CD ISO image.
+gpg --detach-sign --armor <livecd-filename>.iso
+```
+Both the above commands will produce corresponding `.asc` files, which contain the detached signature encoded in base64. Distribute these files along with your builds themselves and the checksum files. Make sure that you inform the users of your builds which key you have used to sign the builds and how they can obtain it (the internet contains guides on how to export your public key and/or upload it to a key server - it's not difficult).
