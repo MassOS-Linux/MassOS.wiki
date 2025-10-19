@@ -55,12 +55,60 @@ Regardless of whether the build is official or custom, the secure boot certifica
 
 **NOTE:** If you instead want to import the certificates ahead of time, before creating the bootable USB, then you will need to copy them onto a normal USB flash drive which is formatted to either **FAT** or **FAT32**. For the official MassOS keys, you can obtain them from https://dmassey.net/files/massos-secureboot-certs as a **ZIP** file. Simply extract the contents of the **ZIP** file onto the flash drive. For custom keys, you will need to approach the custom builder to see if they provide their keys outside of the custom build itself. If not, you may be forced to use the method above of importing them from the bootable USB. Alternatively, they may be extracted from the ISO image itself, under the `secureboot/` directory.
 
-## Importing the certificate
+**NOTE:** The previous defacto method was to import the MassOS secure boot certificate directly into your UEFI's Authorized Signatures database. Starting with MassOS **experimental-20251018**, this is no longer needed, and a much simpler process of importing into the MokList can be used instead. This is because MassOS has switched to using a Microsoft-signed shim, and switched to a newer version of GRUB which fully supports utilizing shim for all verification. If you still, however, wish to use the other method (which is still supported), it is shown below, in the section titled **Alternative method for importing the certificate**.
+
+## Importing the certificate - main method.
+
+Firstly, boot up the MassOS installation media on your USB flash drive, as described in [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-MassOS). This will cause the following screen to appear, reporting a supposed "Security Violation". Do **NOT** be alarmed by this - it is normal/expected at this stage:
+
+![](screenshot-sb-mokimport1.png)
+
+Select "OK", and then press any key during the countdown to run MokManager:
+
+![](screenshot-sb-mokimport2.png)
+
+Use the arrow keys to navigate down to **Enroll key from disk**, and press enter to select it:
+
+![](screenshot-sb-mokimport3.png)
+
+Select the drive/volume labelled **MASSOS_EFI**. This is the bootable section of the MassOS installation media. If it appears multiple times, select the topmost entry which matches this name:
+
+![](screenshot-sb-mokimport4.png)
+
+Select the file named **ENROLLME.cer**:
+
+![](screenshot-sb-mokimport5.png)
+
+If desired, you can select **View Key 0** to verify the certificate you are about to import is correct:
+
+![](screenshot-sb-mokimport6.png)
+
+The text displayed should show the name of the certificate that signed the MassOS build. For official MassOS builds, the current key is **MassOS Project Official SB Signing 2025**, and its serial number and fingerprint are shown in the image below:
+
+![](screenshot-sb-mokimport7.png)
+
+Press any key to go back to the previous screen, and then select **Continue**:
+
+![](screenshot-sb-mokimport8.png)
+
+Select **Yes** to confirm enrollment of the key:
+
+![](screenshot-sb-mokimport9.png)
+
+Select **Reboot** and then boot up the MassOS installation media again. It should now succeed and no longer show a security violation error screen. This is all you need to do - you are now good to go:
+
+![](screenshot-sb-mokimport10.png)
+
+## Alternative method for importing the certificate
+**NOTE:** This method is more complicated and no longer needed in most cases. The guide is left here for informational purposes only. Please follow the above method instead, if possible.
+
 **NOTE:** It appears that the UEFI firmwares on some systems (particularly entry-level laptops and the like) do not expose options for importing or otherwise managing secure boot databases. Please try to follow the guide below, hopefully it works for you. It is not known to be possible to use userspace tools such as `KeyTool.efi` or `efi-updatevar`, unless you take control of the entire secure boot envrionment (which, again, is complicated and outside the scope of this guide), as it requires Authorized Signatures to be signed by the firmware's KEK (but importing directly from the firmware interface, as described below, does not). Your mileage may vary. If you are unable to complete the process below, please visit **DanielMYT**'s [secureboot-scripts](https://github.com/DanielMYT/secureboot-scripts) repository, which aims to document the process of taking full control of secure boot, as well as providing scripts to make it easier to do so.
+
+This guide will demonstrate how to import the MassOS secure boot certificate into your UEFI firmware's **Authorized Signatures (db)** list itself. Doing this allows you to boot any EFI executable signed by the MassOS secure boot key, without needing to use Shim, and therefore without needing [SBAT metadata](https://github.com/rhboot/shim/blob/main/SBAT.md) embedded in the EFI binary. As previously mentioned, it is an advanced process, and is only needed in rare circumstances - so is only recommended if you know you need this.
 
 You first need to head into your firmware settings and locate the secure boot related options. Please see the **How to disable secure boot** section above for information about this (obviously only the information specific to entering the firmware settings and locating the secure boot options - not disabling secure boot, since you don't want to do that).
 
-Once you are in the firmware, head to the security tab. You may first need to access the "Advanced Options" - often by pressing the **F7** key (but this may differ between firmware interfaces). Your firmware may look slightly different to the one below (including possibly having a graphical interface instead of the TUI-based environment you see in these images), but functionally it should be very similar, so these instructions should still apply.
+Once you are in the firmware, head to the security tab. You may first need to access the "Advanced Options" - often by pressing the **F2** or **DEL** key (but this may differ between firmware interfaces). Your firmware may look slightly different to the one below (including possibly having a graphical interface instead of the TUI-based environment you see in these images), but functionally it should be very similar, so these instructions should still apply.
 
 ![](screenshot-sb-ami1.png)
 
@@ -110,7 +158,7 @@ A small box with the word **Success** should be displayed. This indicates that t
 
 Now, before restarting your system, you can proceed to verify the import was successful, as described in the following section.
 
-## Verifying the import
+## Alternative method - verifying the import
 Select **Authorized Signatures (db)** again. But this time, select **Details**, to view the list of authorized secure boot signatures registered in the firmware.
 
 ![](screenshot-sb-ami12.png)
@@ -125,7 +173,7 @@ The name of the certificate should match what you expect to see. For the officia
 
 **NOTE:** If you, at any point in the future, want to remove the imported MassOS secure boot certificate(s) from your firmware, and reset the key database to the default, then you can do this with the **Restore Factory Keys** option.
 
-## Saving and exiting the firmware settings
+## Alternative method - saving and exiting the firmware settings
 You can now head back to the main menu of the firmware settings, and proceed to save and exit. This is important, since your changes may not otherwise be saved.
 
 ![](screenshot-sb-ami14.png)
@@ -135,18 +183,18 @@ But with all this done, you should now be able to boot MassOS with secure boot e
 # Frequently asked questions about secure boot on MassOS
 The rest of this article, in this section, is dedicated to answering some frequently asked questions about secure boot on MassOS, and explain the rationales behind the decisions taken by the MassOS developers in the MassOS implementation of secure boot support.
 
-## What is shim and why does it matter?
-Shim is a companion bootloader (or "preloader") that allows self-signed EFI binaries to run using user-managed **Machine Owner Keys (MOKs)**, without needing to import secure boot signing keys directly into the firmware (they will instead be stored in Shim's local database). This clearly makes it a more appealing option for end-users, as users can import certificates into the shim database using the **MokManager** utility, instead of needing to dig into the UEFI firmware. Unfortunately, shim _itself_ needs to be signed too, and that would need a key trusted by the UEFI firmware settings to import a certificate.
+## What is Shim and why does it matter?
+Shim is a "preloader" application that allows EFI binaries to run even when they are signed by keys not imported into the UEFI firmware database itself. Instead, secure boot certificates can be imported into Shim's own internal database of trusted keys (known as **Machine Owner Keys**, or **MokList**). This works because the build of Shim itself should be signed by Microsoft - whose keys are trusted by almost all UEFI firmwares by default - and then Shim has control over second-stage verification itself. As the two methods shown above demonstrate, importing a certificate into **MokList** for Shim is much easier than importing a certificate into the UEFI firmware directly (which, on some firmwares, may not even be possible at all). Therefore, the MassOS developers now prefer this by default. Historically, this wasn't a feature-complete solution, because the GRUB bootloader (used as the main bootloader in MassOS) would only support using Shim for validation of booting Linux kernels, despite the fact that it supports chainloading other EFI executables. Therefore, GRUB would have to fall back to the UEFI firmware trust database for validation of chainloaded executables, and wouldn't support keys in the **MokList**. However, recent updates to GRUB, which are present in the latest versions MassOS, have now added support for using Shim verification on chainloaded EFI binaries too, by use of the "shim_loader" protocol. This enables Shim to be used universally.
 
-Under normal circumstances, you would expect it to be possible to bypass shim entirely, and just run the bootloader (e.g., GRUB) directly, as it is signed and the keys it is signed by is imported into the firmware directly. However, GRUB's internal verification logic relies on shim, and GRUB will refuse to load anything on a secure boot system if shim is not present - therefore, it must be used.
+However, use of Shim has some considerations. The main one being Shim's requirements for validation of MOK-signed EFI binaries. Shim requires all such binaries to have valid **SBAT (Secure Boot Advanced Targetting)** metadata. This metadata must be embedded in the EFI binary itself and cannot be validated from an external file. The goal of **SBAT** is to provide more controllable revocations for older versions of bootloaders and EFI applications which have security vulnerabilities. Without this mechanism, the only way to block vulnerable applications would be through the UEFI firmware's internal revocation list - known as the **dbx** - which only contains a list of hashes of particular revoked binaries. When MOKs exist, and users can sign and load anything they want, the **dbx** itself is therefore insufficient for this purpose. A full description of the **SBAT** system can be found in its [official documentation](https://github.com/rhboot/shim/blob/main/SBAT.md), and the current **SBAT** revocations can be found [here](github.com/rhboot/shim/blob/main/SbatLevel_Variable.txt). If you wish to not rely on **SBAT** data, then you will have to instead load the EFI binary directly from the firmware, instead of through Shim, and this requires the secure boot certificate to be imported into the firmware directly, instead of the **MokList**, which is demonstrated above in the **Alternative method for importing the certificate** section. However, as mentioned in that section, this should be unnecessary in most cases, so only use the alternative import method if you know you need it.
 
-The "conventional" way to use shim, and indeed the method employed by Ubuntu, Fedora, and some other commercially-backed distributions, is to have shim itself signed by Microsoft's keys - allowing it to load on any secure-boot-enabled system. This allows everything else to be signed exclusively using MOK keys imported into shim's internal database (or a vendored key that shim was compiled to trust out of the box). Unfortunately, the process of getting signed by Microsoft is not straightforward, especially for small independent distributions like MassOS. Furthermore, it raises some ethical questions with regards to free software - as Microsoft imposes restrictions on anything they sign (legally preventing a distro like MassOS from just yoinking the signed shim from Ubuntu or Fedora, for example). For this reason, the MassOS developers have made the decision to have shim compiled as part of the MassOS build system, and signed only by the MassOS secure boot key (or whichever key the MassOS build as a whole is signed by). However, this shim (compiled by MassOS) IS configured to trust the same signing key out of the box - meaning that there will be no need to also import the MassOS key into MokManager - you can just import the key into your firmware directly, using the process described above, and you'll be good to go. You can pretend shim doesn't exist!
-
-shim is also less straightforward to use than directly booting a signed binary trusted by certificates in the firmware, as it mandates the use of **SBAT data** which must be **embedded into the signed binary** (cannot be in a separate file). Unfortunately, the SBAT data system can be complicated to understand. So avoid it (and shim) if at all possible! However, you can note that GRUB **ONLY** uses shim for loading Linux kernels (from Linux boot entries). Any EFI executables chainloaded from GRUB using the `chainloader` command, such as Windows Boot Manager, and any other EFI executable, will use the standard inbuilt verification process of the firmware, not shim.
+The Shim situation is further discussed in the section below, titled **Are there legal implications?**.
 
 ## Are there legal implications?
-All possible legal implications of MassOS's implementation of secure boot have been carefully considered and evaluated. Where necessary, we have taken steps to ensure no free software licenses, including the strict **GPL version  3**, have been or will be violated.
+All possible legal implications of MassOS's implementation of secure boot have been carefully considered and evaluated. Where necessary, we have taken steps to ensure no free software licenses, including the strict **GPL version 3**, have been or will be violated. This section also covers some of the ethical concerns users may have of how the whole situation regarding Shim and secure boot works in MassOS.
 
-Most of the concern comes from the idea of having Microsoft sign a free software bootloader such as shim. Anything signed by Microsoft has restrictions placed upon how it can be used and redistributed, so as to maintain the integrity of Microsoft's signing keys, and the secure boot trust chain as a whole. These restrictions would include, for example, forbidding another distribution, like MassOS, from yoinking the signed shim binaries from Ubuntu, and distributing them in official MassOS builds. But, as described above, MassOS has not done this. MassOS signs everything with its own keys. And there are no restrictions on distributing binaries signed by us (or custom builders who have used their own keys for their unofficial MassOS builds).
+Microsoft themselves will refuse to sign any bootloader or application that is licensed under the **GPL version 3**. This is for borderline arbitrary reasons, and is widely regarded to be a misunderstanding on their part, and/or [intentional gaslighting of users](https://github.com/pbatard/rufus/wiki/FAQ#why-do-i-need-to-disable-secure-boot-to-use-uefintfs), about what version 3 of the GPL actually requires. Contrary to Microsoft's belief, and [what Microsoft wants users to believe](https://techcommunity.microsoft.com/blog/hardwaredevcenter/updated-uefi-signing-requirements/1062916), signing a GPL3-licensed application would **NOT** require Microsoft to reveal their private signing keys. However, due to this situation (which, again, is a misunderstanding and misinterpretation of what the GPL3 actually requires), Microsoft will refuse to sign the GRUB 2 bootloader (the default bootloader used by many distributions including MassOS), as it is GPL3-licensed. Just so conveniently, however, Shim (which is primarily developed by RedHat) [uses a permissive BSD license](https://github.com/rhboot/shim/blob/main/COPYRIGHT), which Microsoft will sign, but at the cost that this does not protect the freedom of users as much as GPL3 (or even GPL2) would - and let's not forget all it really does is chainload a GPL3 signed GRUB anyway.
 
-As for people who want to build MassOS themselves, the process is just as easy. Although they, for obvious reasons, cannot use the MassOS signing keys (as these are kept private), the MassOS source repository contains a script (`generate-sb-keys.sh`), which automatically generates a secure-boot key (and its certificate files) for you. The secure boot key/cert files will then be placed in a location that the MassOS build system uses to know which keys to use to sign the binaries in the build with. This means that the only difference between official MassOS builds and "unofficial" user-created ones, will be a different signing key. But, as described above, the process for importing the certificate into the is exactly the same, regardless of whether it's the official MassOS key, or the key of the person who made the custom build. Custom builds are in no way inferior to official ones in this regard, and therefore, the MassOS system is not artifically restricted in a way that the license of the **GPL version 3** would forbid.
+Nonetheless, MassOS uses a prebuilt Microsoft-signed Shim binary which comes from Ubuntu - and therefore does not trust MassOS's keys out of the box in the same way it trusts Canonical's keys for Ubuntu - and therefore, users of MassOS have to go through the fairly straightforward process (described above) of enrolling the MassOS certificate into **MokList**, for Shim to trust it. Given that the shim review board [actively recommends use of shim from an existing distro](https://github.com/rhboot/shim-review?tab=readme-ov-file#why-are-you-unable-to-reuse-shim-from-another-distro-that-is-already-signed), instead of going through the process of getting your own Shim build signed, clearly this is not legally questionable. And if you consider it to be ethically questionable (with regards to free software), then hopefully by reading this you already have an idea of ***WHO*** you should be directing your criticism towards (and spoiler - it's not us - we'd love a world without mega corporations gatekeeping the principle of "security"). As described in our [MassOS and Free Software](github.com/MassOS-Linux/MassOS/wiki/MassOS-and-Free-Software) article, we aim to provide the best experience for our users to be able to use MassOS - and in this case, it involves providing a way for our users to be able to use MassOS without needing to disable secure boot and without needing to go through dozens of hurdles to be able to use MassOS with secure boot.
+
+With the Shim situation aside, we can now discuss MassOS builds themselves, which are signed by the secure boot key of whoever built them. Official MassOS builds produced by the developers of MassOS are signed by the official MassOS key. This key is kept private for obvious reasons, and is not made available for custom builders. However, the MassOS source repository contains a script (`generate-sb-keys.sh`), which will generate a secure boot key set for any custom builder who doesn't already have one. The secure boot key files will then be placed in a location that the MassOS build system uses to know which keys to use to sign the binaries in the build with. This means that the only difference between official MassOS builds and "unofficial" user-created ones, will be a different signing key. But, as described above, the process for importing the certificate into the is exactly the same, regardless of whether it's the official MassOS key, or the key of the person who made the custom build. Custom builds are in no way inferior to official ones in this regard - there are no functional limitations imposed by a build being signed by a third party builder's key instead of the MassOS developers' official key. The mechanism above all else serves a way to guarantee authorship - you can look at the certificate of the key that signed the build, and then know who the build was produced by.
