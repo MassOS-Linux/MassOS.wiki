@@ -1,20 +1,31 @@
 # Post-Installation Guide
 This article aims to give you some information on what to do after installing MassOS and how to make the most out of your new system.
+
 # Installing Software
 There are multiple ways you can install software on MassOS. Some of these are described in this article.
+
 ## Flatpak
-Flatpak is a universal package manager designed for distributing desktop applications across a wide variety of GNU/Linux distributions. It is installed and configured by default on MassOS, making it the most convenient way to get new apps.
+Flatpak is a universal package manager designed for distributing desktop applications across a wide variety of GNU/Linux distributions. It is installed and configured with the [Flathub](https://flathub.org) repository by default on MassOS, making it the most convenient way to get new apps.
 
 You can install Flatpak apps graphically, using the **Software** program on MassOS, as well as via the command-line.
+
 ### Graphically installing Flatpak apps
-The software center on MassOS (GNOME Software) can be launched from the applications menu, or from the panel at the bottom of the screen:
+The software center on MassOS, **GNOME Software**, can be launched from the applications menu, or from the panel at the bottom of the screen:
+
 ![](screenshot-software1.png)
+
 On the first launch, it may take a few seconds to download application data. Once open, the front page of the store contains some recommended apps. You can browse through the categories, or click the search button at the top left hand corner:
+
 ![](screenshot-software2.png)
+
 For example: To install LibreOffice, we will search for it:
+
 ![](screenshot-software3.png)
+
 Now click "Install" and wait patiently. When the app is installed, it will be available from your apps list. You can also launch it by clicking the "Launch" button in the software center.
+
 ![](screenshot-software4.png)
+
 ### Installing Flatpak apps from the terminal
 You can also install Flatpak apps from the terminal.
 
@@ -36,6 +47,7 @@ To list installed software:
 ```
 flatpak list
 ```
+
 ## AppImages
 AppImages are Linux apps which bundle all their dependencies into a single portable executable which can be run from almost anywhere.
 
@@ -44,7 +56,8 @@ Many popular projects including Kdenlive and Krita provide AppImages on their do
 After downloading an AppImage file, all you have to do is make it executable, and then run it. To make an AppImage executable, simply right click the file, go to "Permissions", and check "Allow this file to run as a program".
 ![](screenshot-appimage-properties.png)
 
-Additionally, MassOS 2022.07 and newer contain `zap`, an experimental package manager for AppImages.
+MassOS includes **FUSE 2** out of the box, which is required by AppImages, and unlike many other modern distros, the MassOS developers have no plans to remove or deprecate FUSE 2 support. This will ensure, even on the newest versions of MassOS, older AppImages will continue to run successfully.
+
 ## Homebrew
 [Homebrew](https://brew.sh) is a ports-like distribution-agnostic package manager which supports macOS and GNU/Linux.
 ### Installing Homebrew
@@ -96,11 +109,28 @@ brew help
 man brew
 ```
 ## Snapd
-Since MassOS 2022.07, snapd is supported on MassOS, however it is not installed by default, due to its controversy within the GNU/Linux community.
+Canonical's distribution-independent package manager, **snapd**, is supported on MassOS, however it is not installed by default, due to its controversy within the GNU/Linux community. Nonetheless, it can provide easy access to some software packages unavailable through Flatpak. Furthermore, unlike Flatpak, snapd is not limited only to GUI applications - many command-line programs are distributed through snapd too.
 
-Please see the [MassOS-Snapd](https://github.com/MassOS-Linux/MassOS-Snapd) project for installation instructions (don't worry, it's pretty straightforward).
+To install snapd, run the following command, and answer `y` when prompted:
+```
+sudo massos-snapd install
+```
+You will need to restart your computer before you can use snapd. The `massos-snapd` program will prompt to restart automatically; it is strongly recommended to answer `y` again to proceed.
 
-After installing snapd, if you would like GUI support for installing and managing snap packages, you can install the Snap Store like this:
+The default graphical software application on MassOS, **GNOME Software**, does NOT support finding, installing or managing snap packages. However, you can instead install **App Center** (also known as **Snap Store**). If you wish to so, run the following command:
 ```
 snap install snap-store
 ```
+
+snapd may not automatically be upgraded after you install a MassOS system upgrade. To upgrade snapd _after_ upgrading MassOS, run the install command again:
+```
+sudo massos-snapd install
+```
+
+You can check the install status of snapd by running the following command:
+```
+sudo massos-snapd status
+```
+
+## MassOS Software Index
+The MassOS Software Index (currently work-in-progress) is an attempt to provide detailed information on how to install a wide range of software on MassOS, primarily software that is not available through conventional means (e.g., Flatpak). Although it is under development, it may contain the program(s) you're looking for - feel free to check it out at [MassOS Software Index](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-Software-Index).
