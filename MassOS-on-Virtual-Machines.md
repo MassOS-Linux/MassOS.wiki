@@ -10,6 +10,7 @@ This table shows the current level of support MassOS has for particular VM softw
 |---|---|---|---|---|
 | VMware | ✅ Fully Supported | ⚠️ Medium | ✅ Not Required | The installation process, described in detail in the **Installing MassOS on VMware** section below, is slightly more involved than we would like, as it requires using the advanced setup mode to workaround the issue of VMware incorrectly detecting the OS type from the MassOS ISO image. However, all the necessary software to allow advanced interactions with the guest system, including **open-vm-tools** and **xf86-video-vmware**, is pre-installed on MassOS, which means no further setup is required after MassOS is installed. 3D acceleration fully works. |
 | VirtualBox | ✅ Fully Supported | ✅ Easy | ⚠️ Required | The installation process itself is fairly straightforward. However, the VirtualBox Guest Additions (GAs) are not pre-installed on MassOS, and therefore must be installed manually to enable advanced functionality and interaction between the host and the guest system. The process for installing the GAs is described, along with the main installation guide, in the **Installing MassOS on VirtualBox** section below. 3D acceleration fully works. |
+| Parallels | ✅ Supported (Intel only)| ✅ Easy | ⚠️ Required | Please note that MassOS cannot be installed under Parallels on Apple Silicon Macs. Only Intel Macs are supported. The installation process is straightforward. The Parallels Tools, similar to the VirtualBox Guest Additions, are not pre-installed out of the box on MassOS, and therefore must be installed manually to enable advanced host-guest interactivity. A step-by-step guide for installing MassOS on Parallels, as well as setting up Parallels Tools, can be found in the **Installing MassOS on Parallels** section below. 3D acceleration fully works. |
 | QEMU | ⚠️ Partially Supported | ⚠️ Medium | ⚠️ Possibly Required | A basic installation guide is provided, but it is not complete, and, at the time of writing, it may not describe the most optimal setup process or how to get all advanced host-guest interaction features working. Some software aiming to support host-guest interaction features is pre-installed on MassOS, such as **qemu-guest-agent** and **spice-vdagent**, but it has received little (if any) official testing from the MassOS developers. 3D acceleration works with **Virtio**, as described in the guide, however it may not be fully stable and seamless to use. Contributions are welcome to help improve support, either within the MassOS system itself, or by improving the documentation on QEMU in this article. |
 
 # Installing MassOS on VMware
@@ -137,6 +138,67 @@ Once the installation of the Guest Additions is complete, the command execution 
 ![](screenshot-vbox11.png)
 
 You must now reboot the virtual machine (you can do this simply by typing `systemctl reboot` in the terminal, or alternatively use the graphical user interface to restart the system as normal). After doing so, all host-guest interaction features should be functional. You can make the VM full screen by pressing **RightControl+F**, and the resolution of the VM should automatically adjust to fill your screen, for a fully immersive experience.
+
+# Installing MassOS on Parallels
+**NOTE:** MassOS can only be installed under Parallels on Intel Macs. It is not possible to install MassOS under Parallels on Apple Silicon Macs.
+
+These instructions assume you already have Parallels installed. They also assume you have Parallels activated or are within the 14-day trial period, due to Parallels being paid software. The process of activating Parallels is outside the scope of this guide.
+
+First, open the **Create New** menu, and then select **Install Windows, Linux, or macOS from an image file**.
+
+![](screenshot-pvm01.png)
+
+Select **Image File** and then browse to your downloaded MassOS ISO image. After selecting it, you will see this message informing you that the operating system was unable to be detected. This is expected behaviour and is not an error. Continue.
+
+![](screenshot-pvm02.png)
+
+When asked to select the operating system, you need to navigate to **More Linux** and then select **Other Linux**.
+
+![](screenshot-pvm03.png)
+
+Specify the name you wish to use for the machine, and the location to save it in. In this example, it has just been called **MassOS**. In any case, you will want to change it from the default placeholder of **Other Linux**.
+
+![](screenshot-pvm04.png)
+
+You need to select **Options** and then head to the **Hardware** tab. You then need to select **CPU & Memory**, and adjust the selections as appropriate for your system's capability. We recommend specifying no less than **2GB** of RAM for the system, and no less than **2** CPU threads (processors).
+
+![](screenshot-pvm05.png)
+
+Now, while still in the **Hardware** tab, move down to **Graphics**. You will likely want to increase the memory that is allocated to the virtual GPU, and we recommend specifying no less than **256MB**. You may specify wish to specify more than this if you plan to run graphically-intensive programs on the virtual machine. Note that the allocated video memory will come out of the total allocated system memory - so if you wish to allocate a large amount, we recommend also increasing the overall system RAM specified in the previous menu.
+
+![](screenshot-pvm06.png)
+
+While still in the **Graphics** menu, select **Advanced** and then ensure the **Enable 3D acceleration** option is checked. This is strongly recommended for best performance in the virtual machine.
+
+![](screenshot-pvm07.png)
+
+Lastly, head all the way down to **Boot Order**, and then select **Advanced**.
+
+![](screenshot-pvm08.png)
+
+Change the BIOS mode trro **EFI 64-bit**. The default setting of Legacy BIOS is supported by MassOS, but using EFI will give you a more seamless experience, so is strongly recommended to use instead.
+
+![](screenshot-pvm09.png)
+
+Now you've configured the virtual machine's options, you can start up the virtual machine. This will load into the MassOS live environment, whereby you can proceed to install MassOS normally as described in [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-MassOS).
+
+![](screenshot-pvm10.png)
+
+After you've finished the installation and restarted the virtual machine into the full installation, you can proceed to install **Parallels Tools**, which is required to enable advanced host-guest interactivity features such as shared clipboard and shared folders.
+
+First, you should eject the MassOS ISO image from the virtual CD drive if it was still inserted from the installation process you completed previously. Then, you can head to the bar at the top of the screen, choose **Actions**, and then select **Install Parallels Tools**.
+
+![](screenshot-pvm11.png)
+
+This will insert the **Parallels Tools** CD image into the virtual drive, and it will display on your desktop and in the file manager. You can double-click the desktop icon, or find it in the sidebar in the file manager, to access the contents of this virtual disc.
+
+![](screenshot-pvm12.png)
+
+Double-click on the **install-gui** program. This will start the installation of **Parallels Tools**. You may be prompted to enter the password for your user account inside the virtual machine.
+
+![](screenshot-pvm13.png)
+
+After the installation is complete, reboot the virtual machine. You should then be ready to go. You can make the window full screen or otherwise adjust its size, and the guest resolution should auto-adjust accordingly. Shared clipboard and shared folders should also be working.
 
 # Installing MassOS on QEMU
 **NOTE:** This guide is incomplete. In particular, it may not yet fully describe the most optimal method(s) of installing and setting up MassOS as a guest system under QEMU. It may also not yet provide details about how to get all advanced host-guest interaction features working, despite some or all of the necessary software being preinstalled on MassOS. Contributions to improve this guide are welcome.
