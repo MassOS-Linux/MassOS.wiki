@@ -36,4 +36,4 @@ For reference, and not a hard rule, but we would still appreciate you follow thi
   - The GitHub organisation is named "MassOS-Linux" because at the time no better solution was found. In retrospect, maybe we could've used something like "Project" instead, but it doesn't really matter anyway.
 - The names are case-insensitive for contexts like online messages, but please don't use something stupid like reversed capitalization or alternating uppercase and lowercase characters.
 - Although "MassOS" is not trademarked, changing the name is highly recommended for non-trivial forks/modifications, so as to avoid any possible GPL violations along the lines of misrepresentation, and the like.
-  - "Linux" is a registered trademark of Linus Torvalds in the US and possibly other countries.
+  - "Linux" is a registered trademark of Linus Torvalds in the US and other countries. The term is combined with the name "GNU", as part of the naming scheme [recommended by the Free Software Foundation](https://www.gnu.org/gnu/gnu-linux-faq.html).
