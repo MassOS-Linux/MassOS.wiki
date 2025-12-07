@@ -11,7 +11,7 @@ Please read all of these **carefully** before settling on the decision to compil
 
 - The bare minimum amount of RAM you will need to compile MassOS is **16GB**. No support will be provided for builds which fail on systems with less than **16GB** of RAM. Furthermore, if you have a multithreaded CPU, you must **also** have twice as much RAM as the number of CPU threads. For example, if you have a CPU with 16 threads, you must have at least 32GB of RAM. Run `free -h` if you are unsure how much RAM you have. Swap space can be used as a RAM alternative, if you are unable to satisfy this requirement via physical memory, however the build process may be significantly slowed down if the machine has to swap (and your disk may wear out more quickly if it's an SSD), so use it with caution.
 
-- The build requires **at least 30GB** of free disk space. Even though the final produced build is much smaller, the build process itself can take up a large amount of space.
+- The build requires **at least 30GB** of free disk space. Even though the final produced build is much smaller, the build process itself can take up a large amount of space. It is also strongly recommended to compile on an **NVMe SSD**, so as to avoid potential storage-based bottlenecks.
 
 - The second and third parts of the build (Stage 2 and Stage 3) must be run with **root access**, due to the fact that they make use of a chroot environment with mounted virtual filesystems. No alternatives are currently supported.
 
@@ -53,7 +53,7 @@ During the experimental phase of MassOS, it is not currently possible to build s
 ## Prepare secure boot keys
 MassOS has recently added support for secure boot. A requirement of this is that each build of MassOS must be able to use a secure boot key/certificate set for signing EFI binaries, the kernel, and the kernel modules which are part of the build.
 
-The official MassOS key is not made public for use by custom builders, but you can generate your own key set by running the following command:
+The official MassOS key is not made public for use by custom builders, but you can generate your own key set by running the following command (this requires the `efitools` package to be installed on your host system - it is included out of the box on MassOS but likely isn't on other distributions):
 ```
 ./generate-sb-keys.sh
 ```
