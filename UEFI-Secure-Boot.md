@@ -9,15 +9,14 @@ Secure boot is a technology supported by most modern UEFI firmwares, which allow
 By default, all UEFI firmwares of machines that ship (or shipped) with Windows 8 or newer pre-installed, will be configured with secure boot enabled by default, and the system's secure boot database will only contain the certificates for Microsoft's official signing keys. These keys are used to sign Windows, and a few commercially-supported GNU/Linux distributions, such as Ubuntu and Fedora.
 
 # Limitations of secure boot support in MassOS
-Although MassOS supports secure boot, the nature of how secure boot is designed makes it an imperfect solution which is not at all seamless. Here are a few limitations and/or considerations of using secure boot with MassOS:
+Historically, secure boot support in MassOS had many limitations, however as of build **experimental-20251221**, almost all of the flaws have been ironed out, and secure boot is now fairly seamless, with minimal intervention / additional steps required by users. Nonetheless, some manual steps are still required. This document exists to clarify those steps, as well as to provide some ethical discussion around UEFI secure boot. The main sections you will want to read are the following:
 
-- MassOS can only be signed using custom keys that are not included in UEFI firmwares by default, and therefore need to be manually imported by the user (it is not possible or feasible for MassOS to support being signed by Microsoft's official keys).
-- Only the kernel, kernel modules, and bootloader(s) that are included as part of the MassOS system will be signed. Anything else will not be, and therefore may be unusable (unless signed with a separate key created by the user of the system which they ALSO import into their firmware - since signing with the same keys as used for the MassOS build is not possible for security reasons, unless the builder and end-user are the same person). This includes custom kernels and even custom out-of-tree kernel modules (such as the ones required by **VMware** and **VirtualBox**, as well as other software - or simply custom drivers which you build and install onto your system using the **Dynamic Kernel Module System (DKMS)**).
-- The GRUB bootloader cannot use any custom themes when secure boot is enabled. This is because the secure boot policy only permits GRUB to load fonts and other resources which are built-in to its own binary - it cannot load any such assets from real disks. Therefore, you must have secure boot disabled if you want to use a custom theme (including the [distro-massos](https://github.com/MassOS-Linux/grub-theme-distro-massos) theme that is included by default on a MassOS system).
-
-With this in mind, you may ask "Why does MassOS support secure boot in the first place?". And the answer to that is to provide a workaround for people who can't or don't want to disable secure boot. The section below, entitled **Why might you not be able to disable secure boot?**, contains several reasons why you may not be able to disable secure boot. But by all means disable it if these don't apply to you - as this will make your experience with MassOS less complicated and more seamless.
+- **Importing the MassOS secure boot certificate** (required read if you want to boot MassOS under UEFI secure boot).
+- **Signing custom kernel modules** (required read if you install any out-of-tree kernel modules on MassOS under UEFI secure boot).
 
 # Disabling secure boot
+If you do not need or want secure boot enabled at all, this section describes how to disable it. If you instead want to use MassOS with secure boot ENABLED, then please disregard this section, and skip ahead to **Importing the MassOS secure boot certificate**.
+
 ## Why might you not be able to disable secure boot?
 By far the easiest course of action to allow MassOS, or any other non-Microsoft-signed operating system, to boot successfully, is to simply disable secure boot outright. This is the recommended approach in most cases, but there are a few specific situations where it may not be possible. This includes, but is not limited to, the following:
 
@@ -47,7 +46,7 @@ Note that this guide is not exhaustive. Every single system's firmware settings 
 You should now be able to boot the MassOS Live CD without any issues.
 
 # Importing the MassOS secure boot certificate
-If you've decided to keep secure boot enabled, you will need to import the MassOS secure boot certificate into your firmware before you can boot MassOS (this applies to both the Live CD, and the system once it's fully installed). Please be aware that this guide only demonstrates how to import the MassOS certificate into an existing secure boot environment as an authorized signature. This is sufficient for booting MassOS and its signed binaries on a secure boot enabled system, but it does not "take control" of the entire secure boot environment (which may still be managed by Microsoft or the device's OEM), like some other guides on the internet suggest. If you want to go down this route, take a look at **DanielMYT**'s [secureboot-scripts](https://github.com/DanielMYT/secureboot-scripts) repository, which both documents the process, and provides scripts to assist with doing so.
+If you've decided to keep secure boot enabled, you will need to import the MassOS secure boot certificate into your firmware before you can boot MassOS (this applies to both the Live CD, and the system once it's fully installed - but the import process only needs to be done once).
 
 Note that if you are using a custom build instead of an official one published by the MassOS developers, then it will be signed with that custom builder's keys instead of the official MassOS keys. But the import process does not change. It is also possible to import multiple keys, if necessary, but whether or not you need to depends on whether or not you are using an official build, a custom build, or both.
 
@@ -55,7 +54,7 @@ Regardless of whether the build is official or custom, the secure boot certifica
 
 **NOTE:** If you instead want to import the certificates ahead of time, before creating the bootable USB, then you will need to copy them onto a normal USB flash drive which is formatted to either **FAT** or **FAT32**. For the official MassOS keys, you can obtain them from https://dmassey.net/files/massos-secureboot-certs as a **ZIP** file. Simply extract the contents of the **ZIP** file onto the flash drive. For custom keys, you will need to approach the custom builder to see if they provide their keys outside of the custom build itself. If not, you may be forced to use the method above of importing them from the bootable USB. Alternatively, they may be extracted from the ISO image itself, under the `secureboot/` directory.
 
-**NOTE:** The previous defacto method was to import the MassOS secure boot certificate directly into your UEFI's Authorized Signatures database. Starting with MassOS **experimental-20251018**, this is no longer needed, and a much simpler process of importing into the MokList can be used instead. This is because MassOS has switched to using a Microsoft-signed shim, and switched to a newer version of GRUB which fully supports utilizing shim for all verification. If you still, however, wish to use the other method (which is still supported), it is shown below, in the section titled **Alternative method for importing the certificate**.
+**NOTE:** The previous defacto method was to import the MassOS secure boot certificate directly into your UEFI's Authorized Signatures database. Starting with MassOS **experimental-20251018**, this is no longer needed, and a much simpler process of importing into the MokList can be used instead. This is because MassOS has switched to using a Microsoft-signed shim, and switched to a newer version of GRUB which fully supports utilizing shim for all verification. If you still, however, wish to use the other method (which is much more complicated and not even permitted by all firmwares), it is shown below, in the section titled **Alternative method for importing the certificate**.
 
 ## Importing the certificate - main method.
 
@@ -102,7 +101,7 @@ Select **Reboot** and then boot up the MassOS installation media again. It shoul
 ## Alternative method for importing the certificate
 **NOTE:** This method is more complicated and no longer needed in most cases. The guide is left here for informational purposes only. Please follow the above method instead, if possible.
 
-**NOTE:** It appears that the UEFI firmwares on some systems (particularly entry-level laptops and the like) do not expose options for importing or otherwise managing secure boot databases. Please try to follow the guide below, hopefully it works for you. It is not known to be possible to use userspace tools such as `KeyTool.efi` or `efi-updatevar`, unless you take control of the entire secure boot envrionment (which, again, is complicated and outside the scope of this guide), as it requires Authorized Signatures to be signed by the firmware's KEK (but importing directly from the firmware interface, as described below, does not). Your mileage may vary. If you are unable to complete the process below, please visit **DanielMYT**'s [secureboot-scripts](https://github.com/DanielMYT/secureboot-scripts) repository, which aims to document the process of taking full control of secure boot, as well as providing scripts to make it easier to do so. There is also a [pinned issue](https://github.com/DanielMYT/secureboot-scripts/issues/1) on this repository containing an extremely simple guide for taking control of secure boot.
+**NOTE:** The UEFI firmwares on some systems (particularly entry-level laptops and the like) do not expose options for importing or otherwise managing secure boot databases. Please try to follow the guide below, hopefully it works for you. It is not known to be possible to use userspace tools such as `KeyTool.efi` or `efi-updatevar`, unless you take control of the entire secure boot envrionment (which, again, is complicated and outside the scope of this guide), as it requires Authorized Signatures to be signed by the firmware's KEK (but importing directly from the firmware interface, as described below, does not). Your mileage may vary. If you are unable to complete the process below, please visit **DanielMYT**'s [secureboot-scripts](https://github.com/DanielMYT/secureboot-scripts) repository, which aims to document the process of taking full control of secure boot, as well as providing scripts to make it easier to do so. There is also a [pinned issue](https://github.com/DanielMYT/secureboot-scripts/issues/1) on this repository containing an extremely simple guide for taking control of secure boot.
 
 This guide will demonstrate how to import the MassOS secure boot certificate into your UEFI firmware's **Authorized Signatures (db)** list itself. Doing this allows you to boot any EFI executable signed by the MassOS secure boot key, without needing to use Shim, and therefore without needing [SBAT metadata](https://github.com/rhboot/shim/blob/main/SBAT.md) embedded in the EFI binary. As previously mentioned, it is an advanced process, and is only needed in rare circumstances - so is only recommended if you know you need this.
 
@@ -177,6 +176,93 @@ You can now head back to the main menu of the firmware settings, and proceed to 
 ![](screenshot-sb-ami14.png)
 
 But with all this done, you should now be able to boot MassOS with secure boot enabled! Good luck.
+
+# Signing custom kernel modules
+**NOTE:** Please update to MassOS build **experimental-20251221** or newer, if you are currently on an older version. It fixes a critical issue regarding the use of MOKs.
+
+An important part of UEFI secure boot is that is should enforce hardening features within the operating system too. One such hardening feature in MassOS is the use of kernel lockdown, which mandates that all kernel modules that want to load on the system must be signed by a key that the kernel trusts. For first-party modules built into MassOS, this is not a concern, as they are already signed by the main MassOS secure boot key which was previously enrolled in an earlier section of this document. However, the issue arises when you as the user want/need to build and install third-party kernel modules which are not included by default. In order for those to be signed, a MOK (Machine Owner Key) must be used.
+
+## Importing your MOK
+
+On installation of MassOS, a MOK is automatically generated for you for that machine, designed for the purpose discussed above. However, you must import it into the firmware so it will be trusted by the kernel. Run the following command to do this:
+```
+sudo mokutil --import /var/lib/shim-signed/mok/MOK.der
+```
+You will be prompted to enter a password. You can type anything you want here, as it is only used once, to confirm the MOK import, later. We therefore **DON'T** recommend entering a long or complicated password.
+
+After the command completes, restart your system. You will automatically boot into MokManager; press any key at the main screen to ensure you run MokManager instead of continuing the boot as normal.
+
+![](screenshot-sb-mokuser1.png)
+
+Select **Enroll MOK**.
+
+![](screenshot-sb-mokuser2.png)
+
+Select **View Key**.
+
+![](screenshot-sb-mokuser3.png)
+
+Confirm that the key name appears as **Auto-generated MOK for MassOS [...]**. The date displayed for you will correspond to when you installed MassOS. The fingerprint and ID numbers will differ from those shown in this example image.
+
+![](screenshot-sb-mokuser4.png)
+
+Select **Continue**.
+
+![](screenshot-sb-mokuser5.png)
+
+Select **Yes**.
+
+![](screenshot-sb-mokuser6.png)
+
+Enter the password you created when you ran the `mokutil --import` command above. It will not be displayed in the clear as you type it.
+
+![](screenshot-sb-mokuser7.png)
+
+The import process is now complete. Select **Reboot**, and you will boot back into MassOS.
+
+![](screenshot-sb-mokuser8.png)
+
+The rest of this section provides examples of situations under which you may install third party kernel modules, and whether or not manual signing with your MOK is necessary.
+
+## DKMS modules
+Any kernel modules you install using DKMS should automatically get signed by your MOK. You can check this by inspecting the file `/etc/dkms/framework.conf`, which should contain the following lines:
+```
+mok_signing_key=/var/lib/shim-signed/mok/MOK.priv
+mok_certificate=/var/lib/shim-signed/mok/MOK.der
+```
+No intervention by you should be required.
+
+## VirtualBox host modules
+When you install VirtualBox using the `.run` installer you download from the VirtualBox website, it will automatically compile its kernel modules and sign them using your MOK. No intervention by you should be required. If the installer reports that a successful installation, then you are good to go. If there is a problem, it will tell you that building/signing the modules was unsuccessful.
+
+If you ever need to rebuild the VirtualBox host modules, without reinstalling the entirety of VirtualBox, you can do so using the following command:
+```
+sudo vboxconfig
+```
+
+## VMware host modules
+When you install VMware using the `.bundle` installer for Linux, it will unfortunately not sign its host modules using your MOK. You will therefore have to do it manually. Run the following two commands (they will not produce any output):
+```
+sudo kmodsign sha512 /var/lib/shim-signed/mok/MOK.{priv,der} /usr/lib/modules/$(uname -r)/misc/vmmon.ko
+sudo kmodsign sha512 /var/lib/shim-signed/mok/MOK.{priv,der} /usr/lib/modules/$(uname -r)/misc/vmnet.ko
+```
+Now restart your system, and you should be good to go. If ever the VMware modules get rebuilt, e.g., after a MassOS upgrade which installs a newer kernel, then you may need to run the above commands again.
+
+## Any other loose kernel modules
+The above commands used for the VMware modules can be adapted for signing any loose module which is not auto-managed by DKMS. Simply replace the module's path (e.g. `misc/vmmon.ko`) with your module's path.
+
+You can check if a module is signed by running the command `sudo modinfo <module-name>`, for example:
+```
+sudo modinfo vmmon
+```
+It should contain lines similar to the following (exact values will differ from what is shown in this example):
+```
+sig_id:         PKCS#7
+signer:         Auto-generated MOK for MassOS on 2025-12-21
+sig_key:        72:AE:AF:9A:80:A1:67:D3:32:3E:73:8E:93:D7:BF:BA:89:AF:6C:28
+sig_hashalgo:   sha512
+```
+If those lines are  absent then the module is not (yet) signed.
 
 # Frequently asked questions about secure boot on MassOS
 The rest of this article, in this section, is dedicated to answering some frequently asked questions about secure boot on MassOS, and explain the rationales behind the decisions taken by the MassOS developers in the MassOS implementation of secure boot support.
