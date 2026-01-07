@@ -82,7 +82,7 @@ If desired, you can select **View Key 0** to verify the certificate you are abou
 
 ![](screenshot-sb-mokimport6.png)
 
-The text displayed should show the name of the certificate that signed the MassOS build. For official MassOS builds, the current key is **MassOS Project Official SB Signing 2025**, and its serial number and fingerprint are shown in the image below:
+The text displayed should show the name of the certificate that signed the MassOS build. For official MassOS builds, the current key is **MassOS Project Secure Boot Signing 2026**. For builds produced in 2025 and earlier, the older key was used instead, with the name of **MassOS Project Official SB Signing 2025**. The above image shows the example of the older key, but the newer key will display when performing this process for newer builds of MassOS.
 
 ![](screenshot-sb-mokimport7.png)
 
