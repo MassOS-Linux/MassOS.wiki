@@ -14,6 +14,36 @@ Before installing, you may wish to read [About MassOS](https://github.com/MassOS
 
 **NOTE:** If you intend to install MassOS in a virtual machine (VM), using software such as **VMware** or **VirtualBox**, please see the complementary [MassOS on Virtual Machines](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-on-Virtual-Machines) page. This contains detailed information on which VM software is supported, and how to correctly set up and configure the virtual machine for MassOS.
 
+# GPU Support
+The following GPUs are fully supported by MassOS out of the box, and do not require any configuration or additional software installation:
+
+- Nearly all Intel/AMD integrated and discrete GPUs from ~2010 and onwards.
+  - Note that a GPU supporting Vulkan may be required for full GPU utilization potential in certain applications (e.g. games).
+
+The following GPUs are fully supported by MassOS out of the box, but may require additional configuration or additional software installation to get fully working:
+
+- Modern NVIDIA GPUs (16XX/20XX series and newer).
+  - These GPUs are supported via the [NVIDIA open source kernel modules](https://github.com/NVIDIA/open-gpu-kernel-modules), which are included out of the box on MassOS. However, advanced configuration may require installation of NVIDIA's control panel application, which is not included by default MassOS due to it being proprietary/non-free software.
+
+The following GPUs have limited support in MassOS:
+
+- Older NVIDIA GPUs (10XX/9XX series and older).
+  - These GPUs may be able to run on the Linux kernel's in-tree **nouveau** driver, which gets blacklisted by default due to causing conflicts with newer GPUs using the NVIDIA open source kernel modules. You may have to boot with the `nomodeset` kernel parameter initially, then un-blacklist **nouveau**, and then reboot normally. Advanced functionality may be limited.
+
+The following virtual GPUs (used by various VM programs) are supported on MassOS:
+
+- Virtio
+  - Can be used by QEMU/KVM-based virtual machines, and utilises the host GPU for enhanced 3D acceleration under the virtual machine.
+- QXL
+  - Simpler virtual GPU for QEMU/KVM virtual machines. Only supports 2D acceleration.
+- VMware SVGA
+  - Used by VirtualBox and VMware. Supports 3D acceleration if enabled in the VM's settings.
+
+Please refer to the following articles for more in-depth information about the respective GPUs:
+
+- NVIDIA GPUs: [Using NVIDIA GPUs](https://github.com/MassOS-Linux/MassOS/wiki/Using-NVIDIA-GPUs)
+- Virtual GPUs (VMs): [MassOS on Virtual Machines](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-on-Virtual-Machines)
+
 # Downloading MassOS
 Note that this guide is dedicated to installing newer builds which use the [osinstallgui](https://github.com/DanielMYT/osinstallgui) graphical installer, as opposed to the older TUI-based installer. These builds are considered "experimental" and are not yet published as stable releases. However, a link to a server containing them can be found in the [changelog.md](https://github.com/MassOS-Linux/MassOS/blob/development/changelog.md) file in the MassOS repository. In any case, you want to download the file ending with the name `.iso`, which is the Live ISO image. Do not download the `.tar.xz` file, as that is the raw rootfs tarball designed for manually installing. The files ending in `.b2` are Blake-2 checksum files which can be used to verify your download. Newer experimental builds are also published with a detached GPG signature `.asc` file - signed by [this GPG key](https://dmassey.net/files/dmassey-2025.asc), and can be used to verify the integrity of your download as well as (or instead of) the Blake-2 checksum file.
 
