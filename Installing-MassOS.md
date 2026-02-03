@@ -54,6 +54,8 @@ Note also that we now include device firmware by default in MassOS ISO images, a
 # Verifying your download (optional)
 Official builds are produced with **Blake-2** checksum files (`.b2`) as well as **GPG** detached signatures (`.asc`). Either or both of these methods can be used to verify the integrity of your download, if you wish to do so.
 
+The integrity verification process is optional, if you don't wish to do it, you can skip ahead to the section titled **Writing the ISO to a USB flash drive**.
+
 ## Checksum verification
 Download the corresponding `.iso.b2` checksum file from the same location as you downloaded the MassOS build. Place the `.iso.b2` file alongside the downloaded `.iso` file. Verify it by using one of the following sets of commands, depending on your operating system.
 
