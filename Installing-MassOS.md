@@ -45,11 +45,53 @@ Please refer to the following articles for more in-depth information about the r
 - Virtual GPUs (VMs): [MassOS on Virtual Machines](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-on-Virtual-Machines)
 
 # Downloading MassOS
-Note that this guide is dedicated to installing newer builds which use the [osinstallgui](https://github.com/DanielMYT/osinstallgui) graphical installer, as opposed to the older TUI-based installer. These builds are considered "experimental" and are not yet published as stable releases. However, a link to a server containing them can be found in the [changelog.md](https://github.com/MassOS-Linux/MassOS/blob/development/changelog.md) file in the MassOS repository. In any case, you want to download the file ending with the name `.iso`, which is the Live ISO image. Do not download the `.tar.xz` file, as that is the raw rootfs tarball designed for manually installing. The files ending in `.b2` are Blake-2 checksum files which can be used to verify your download. Newer experimental builds are also published with a detached GPG signature `.asc` file - signed by [this GPG key](https://dmassey.net/files/dmassey-2025.asc), and can be used to verify the integrity of your download as well as (or instead of) the Blake-2 checksum file.
+Note that this guide is dedicated to installing newer builds which use the [osinstallgui](https://github.com/DanielMYT/osinstallgui) graphical installer, as opposed to the older TUI-based installer. These builds are considered "experimental" and are not yet published as stable releases. However, they can be downloaded from [this web server](https://archive.massos.org/massos-builds/) if you wish to try them out. In any case, you want to download the file ending with the name `.iso`, which is the Live ISO image. Do not download the `.tar.zst` file, as that is the raw rootfs tarball designed for manually installing. The files ending in `.b2` are Blake-2 checksum files which can be used to verify your download. Newer experimental builds are also published with a detached GPG signature `.asc` file - signed by [this GPG key](https://dmassey.net/files/dmassey-2025.asc), and can be used to verify the integrity of your download as well as (or instead of) the Blake-2 checksum file.
 
 Note that, currently, we only provide experimental builds with the Xfce desktop environment. GNOME is no longer supported, and no further development on it is planned for the forseeable future. This article will no longer contain information about the differences between the two desktop environments unless development for GNOME on MassOS is resumed at any point in the future.
 
 Note also that we now include device firmware by default in MassOS ISO images, and no longer support ISO images without firmware. For more information on the rationale behind this decision, see [MassOS and Free Software](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-and-Free-Software).
+
+# Verifying your download (optional)
+Official builds are produced with **Blake-2** checksum files (`.b2`) as well as **GPG** detached signatures (`.asc`). Either or both of these methods can be used to verify the integrity of your download, if you wish to do so.
+
+## Checksum verification
+Download the corresponding `.iso.b2` checksum file from the same location as you downloaded the MassOS build. Place the `.iso.b2` file alongside the downloaded `.iso` file. Verify it by using one of the following sets of commands, depending on your operating system.
+
+### GNU/Linux, macOS, BSD, Unix-like
+Open a terminal _in the same directory as the download is located_ and run the following command:
+```
+b2sum -c <name-of-downloaded-build>.iso.b2
+```
+The output should say `OK` to indicate the validation was successful. Alternatively, if your platform's `b2sum` program doesn't support the `-c` option for some reason, you can instead just compute the hash of the download file using `b2sum <name-of-downloaded-build>.iso`, and compare the output to the contents of the `.iso.b2` file.
+
+### Windows
+Open a **PowerShell** window (NOT command prompt) _in the same directory as the download is located_ and run the following commands (this will download a Blake-2 checksum verifier to a temporary directory and run it, working around the fact that Windows itself does not have inbuilt support for validating Blake-2 checksums):
+```
+Invoke-RestMethod https://github.com/uutils/coreutils/releases/download/0.6.0/coreutils-0.6.0-x86_64-pc-windows-msvc.zip -OutFile ${Env:TEMP}\coreutils.zip
+Expand-Archive ${Env:TEMP}\coreutils.zip -DestinationPath ${Env:TEMP} -Force
+& ${Env:TEMP}\coreutils-x86_64-pc-windows-msvc\coreutils.exe b2sum -c <name-of-downloaded-build>.iso.b2
+```
+
+## GPG signature verification
+Download the corresponding `.iso.asc` signature file from the same location as you downloaded the MassOS build. Place the `.iso.asc` file alongside the downloaded `.iso` file. Verify it by using one of the following sets of commands, depending upon your operating system:
+
+### GNU/Linux, macOS, BSD, Unix-like
+Open a terminal _in the same directory as the download is located_ and run the following commands:
+```
+gpg --recv-keys --keyserver keys.openpgp.org 940524EFFC561F9D
+gpg --tofu-policy good 940524EFFC561F9D
+gpg --trust-model tofu --verify <name-of-downloaded-build>.iso.asc
+```
+This will download the GPG key that signs MassOS builds, import it, and then verify the detached signature file using it. You may first need to install **GnuPG** from your package manager if the above commands are reported as "not found" or "invalid".
+
+### Windows
+You will need to install **GnuPG**, and we recommend using [Gpg4Win](https://www.gpg4win.org/) for this. Head to this link and follow the instructions to download and install GPG on Windows. The installer should automatically add the directory containing the `gpg` program to your PATH. Then, open a PowerShell or command prompt window _in the same directory as the download is located_ and run the following commands:
+```
+gpg --recv-keys --keyserver keys.openpgp.org 940524EFFC561F9D
+gpg --tofu-policy good 940524EFFC561F9D
+gpg --trust-model tofu --verify <name-of-downloaded-build>.iso.asc
+```
+This will download the GPG key that signs MassOS builds, import it, and then verify the detached signature file using it.
 
 # Writing the ISO to a USB flash drive
 This section will include a tutorial demonstrating how to create a bootable USB flash drive using the ISO file you have just downloaded. Guides are provided for all major operating systems.
