@@ -1,5 +1,9 @@
 # Upgrading MassOS
 New versions of MassOS are typically released once or twice a month. This article will show you how to upgrade a MassOS installation without needing to reinstall for a new version.
+
+# IMPORTANT - experimental builds (2025-2026).
+A new upgrade utility has been created, supporting the builds produced during MassOS's experimental phase. Please visit [its repository](https://github.com/MassOS-Linux/upgrade-massos), which includes instructions on how to use it for newer MassOS builds. The two upgrade methods described below are no longer supported, nor recommended for use, and are left here for archival purposes only. They are subject to removal once this documentation article gets updated with more information about the newer upgrade utility.
+
 # Pre-Upgrade notes
 There are two ways to upgrade a MassOS system. The former is easier, however the latter is much faster and more robust.
 
