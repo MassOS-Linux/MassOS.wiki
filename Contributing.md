@@ -1,20 +1,8 @@
 # Contributing
 We welcome contributions of all types to MassOS. This document explains some of the ways you can contribute to MassOS, as well as rules and guidelines for contributions.
 
-# Community rules for contributions
-MassOS is a heavily community-driven project. As such, we take the safety of the community very seriously. By contributing to MassOS, which includes participating in discussions and opening issues, you agree to abide by these rules to ensure that the community of the MassOS project remains welcoming and constructive. The MassOS developers and maintainers will also make every effort to follow these rules, and will enforce violations where necessary.
-
-1️⃣ **Treat people with respect.** Everyone who is part of the MassOS community is expected to treat others with respect, and in exchange, be treated with respect by others. No harassment or discrimination of any kind is tolerated, including (but not limited to): racism, sexism, ageism, xenophobia, homophobia and transphobia. Criticism and debate is welcome, but should always be directed at ideas themselves, not the individual(s) who made/have them.
-
-2️⃣ **Respect the privacy of others.** Do not leak or divulge personal and/or sensitive information about anyone without their explicit permission. This can include not only personal information, but also encryption/signing keys, if applicable.
-
-3️⃣ **Don't spread misinformation.** Do not intentionally/knowingly spread misinformation of any kind. This includes, but is not limited to ideas, products, items, and individuals. If you unintentionally spread misinformation, always be open to corrections and acknowledge when you were in the wrong.
-
-4️⃣ **Keep discussions on-topic.** In most situations, discussions should remain on-topic to the MassOS operating system and the MassOS project as a whole. Discussions which are not directly related to MassOS should be taken elsewhere on the internet. This includes general chat which is not relevant to MassOS, as well as opinions and debate which aren't to do with MassOS. Political and religious discussion is also outside the scope of the project, and should be taken elsewhere.
-
-5️⃣ **Speak in English or use machine-translation.** While MassOS is designed to be accessible to anyone, the primary communication language within the project is English, and we are unfortunately not able understand or communicate in other languages. If you don't speak English, use a machine-translation tool, and we will do our best to accommodate, for example, by sticking to simple words and sentences.
-
-In addition to the above rules, the [GitHub Acceptable Use Policy](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) also applies to all communication about, interaction with, and contribution to the MassOS project that takes place on GitHub.
+# Code of conduct
+MassOS is a heavily community-driven project. As such, we take the safety of the community very seriously. By contributing to MassOS, which includes participating in discussions and opening issues, you agree to abide by the **MassOS Project Code of Conduct**, which can be found [here](https://github.com/MassOS-Linux/MassOS/blob/development/CODE_OF_CONDUCT.md).
 
 # Ways you can contribute
 
