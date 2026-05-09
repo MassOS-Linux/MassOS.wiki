@@ -15,6 +15,8 @@ Please read all of these **carefully** before settling on the decision to compil
 
 - The second and third parts of the build (Stage 2 and Stage 3) must be run with **root access**, due to the fact that they make use of a chroot environment with mounted virtual filesystems. No alternatives are currently supported.
 
+- MassOS can be built for both **x86_64** and **aarch64**, the latter of which is in early development and only recommended for experienced builders. It is also only possible to compile MassOS for the architecture which matches the host system; cross-compiling is not supported.
+
 - MassOS must be built from an existing GNU/Linux system. Although the build process is heavily bootstrap-based, we **strongly** recommend building from an existing installation of MassOS itself to keep the system robust and ensure there will not be any influence from a non-MassOS distribution. Additionally, MassOS contains all the necessary dependencies included for bootstrapping in Stage 1, as well as running the Live CD creation script afterwards, so no additional dependencies will have to be manually installed. While it should, theoretically, be possible to build from any modern distro, we require that all [official release builds](https://github.com/MassOS-Linux/MassOS/releases) are built from MassOS - more about this requirement can be seen below. Please note that if you choose to build from a non-MassOS distribution, it must be a very recent and up-to-date distribution (for example, the latest interim/non-LTS release of Ubuntu). The system must also be running a Linux kernel version of **5.10** or higher (run `uname -r` if you are unsure which kernel version you are running).
 
 **NOTE 1:** At the time of writing, official builds of MassOS, produced by the MassOS developers, are being compiled on a system with an **AMD Ryzen 9 9950X** CPU and **96GB** of RAM. These builds complete in approximately two hours. Compatibility with older CPUs is **NOT** impacted by the age of the CPU used to compile the build, nor which manufacturer the CPU is from (i.e., Intel or AMD).
@@ -104,7 +106,7 @@ sudo ./stage3.sh xfce
 The same rule for resuming a failed build applies here as it did for Stage 2; the script is named `stage3-resume-failed.sh`.
 
 ## Finishing up
-When the MassOS system is completely build and finished, an output tarball labelled `massos-<VERSION>-rootfs-x86_64-<DESKTOP>.tar.xz` will be created. As of the latest upstream commit, it should no longer be needed to manually change ownership back to your unprivileged user (as the build scripts will try to do it automatically), but if it fails for some reason (i.e., outputs `chmod` errors at the end of stage 3), then you could manually change ownership using the following command:
+When the MassOS system is completely build and finished, an output tarball labelled `massos-<VERSION>-rootfs-<ARCHITECTURE>-<DESKTOP>.tar.xz` will be created. As of the latest upstream commit, it should no longer be needed to manually change ownership back to your unprivileged user (as the build scripts will try to do it automatically), but if it fails for some reason (i.e., outputs `chmod` errors at the end of stage 3), then you could manually change ownership using the following command:
 ```
 sudo chown $(whoami):$(whoami) massos-*.tar.zst{,.b2}
 ```
