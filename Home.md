@@ -8,6 +8,7 @@ Welcome to the official documentation for MassOS - a collection of high-quality 
 - [Upgrading MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Upgrading-MassOS) - Information on how to upgrade a MassOS system.
 
 # Useful Articles
+- [Architecture Support](https://github.com/MassOS-Linux/MassOS/wiki/Architecture-Support) - Information about the CPU architectures supported by MassOS, and important notes about them.
 - [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot) - Detailed information about UEFI Secure Boot, including how to disable secure boot, and how to use MassOS on a secure-boot-enabled system.
 - [Dualbooting with Windows](https://github.com/MassOS-Linux/MassOS/wiki/Dualbooting-with-Windows) - Tips and tricks if you are dual-booting MassOS with Windows, including how to fix common issues which can arise.
 - [Using NVIDIA GPUs](https://github.com/MassOS-Linux/MassOS/wiki/Using-NVIDIA-GPUs) - Guide on how to use and configure NVIDIA GPUs on MassOS.
