@@ -10,7 +10,7 @@ This table shows the current level of support MassOS has for particular VM softw
 |---|---|---|---|---|
 | VMware | ✅ Fully Supported | ⚠️ Medium | ✅ Not Required | The installation process, described in detail in the **Installing MassOS on VMware** section below, is slightly more involved than we would like, as it requires using the advanced setup mode to workaround the issue of VMware incorrectly detecting the OS type from the MassOS ISO image. However, all the necessary software to allow advanced interactions with the guest system, including **open-vm-tools** and **xf86-video-vmware**, is pre-installed on MassOS, which means no further setup is required after MassOS is installed. 3D acceleration fully works. |
 | VirtualBox | ✅ Fully Supported | ✅ Easy | ⚠️ Required | The installation process itself is fairly straightforward. However, the VirtualBox Guest Additions (GAs) are not pre-installed on MassOS, and therefore must be installed manually to enable advanced functionality and interaction between the host and the guest system. The process for installing the GAs is described, along with the main installation guide, in the **Installing MassOS on VirtualBox** section below. 3D acceleration fully works. |
-| Parallels | ✅ Supported (Intel only)| ✅ Easy | ⚠️ Required | Please note that MassOS cannot be installed under Parallels on Apple Silicon Macs. Only Intel Macs are supported. The installation process is straightforward. The Parallels Tools, similar to the VirtualBox Guest Additions, are not pre-installed out of the box on MassOS, and therefore must be installed manually to enable advanced host-guest interactivity. A step-by-step guide for installing MassOS on Parallels, as well as setting up Parallels Tools, can be found in the **Installing MassOS on Parallels** section below. 3D acceleration fully works. |
+| Parallels | ✅ Supported | ✅ Easy | ⚠️ Required | Please note that only Intel-based Macs can run the x86_64 builds of MassOS. Apple Silicon-based Macs must run the [aarch64](https://github.com/MassOS-Linux/MassOS/wiki/Architecture-Support) builds, which at the time of writing are not actively maintained. The installation process is straightforward. The Parallels Tools, similar to the VirtualBox Guest Additions, are not pre-installed out of the box on MassOS, and therefore must be installed manually to enable advanced host-guest interactivity. A step-by-step guide for installing MassOS on Parallels, as well as setting up Parallels Tools, can be found in the **Installing MassOS on Parallels** section below. 3D acceleration fully works. |
 | QEMU | ⚠️ Partially Supported | ⚠️ Medium | ⚠️ Possibly Required | A basic installation guide is provided, but it is not complete, and, at the time of writing, it may not describe the most optimal setup process or how to get all advanced host-guest interaction features working. Some software aiming to support host-guest interaction features is pre-installed on MassOS, such as **qemu-guest-agent** and **spice-vdagent**, but it has received little (if any) official testing from the MassOS developers. 3D acceleration works with **Virtio**, as described in the guide, however it may not be fully stable and seamless to use. Contributions are welcome to help improve support, either within the MassOS system itself, or by improving the documentation on QEMU in this article. |
 
 # Installing MassOS on VMware
@@ -139,8 +139,8 @@ Once the installation of the Guest Additions is complete, the command execution 
 
 You must now reboot the virtual machine (you can do this simply by typing `systemctl reboot` in the terminal, or alternatively use the graphical user interface to restart the system as normal). After doing so, all host-guest interaction features should be functional. You can make the VM full screen by pressing **RightControl+F**, and the resolution of the VM should automatically adjust to fill your screen, for a fully immersive experience.
 
-# Installing MassOS on Parallels
-**NOTE:** MassOS can only be installed under Parallels on Intel Macs. It is not possible to install MassOS under Parallels on Apple Silicon Macs.
+# Installing MassOS on Parallels.
+**NOTE:** Intel-based Macs can only run x86_64 builds of MassOS under parallels, and Apple Silicon Macs can only run aarch64 builds. The aarch64 builds of MassOS aren't actively maintained. You can read more about aarch64 support, as well as how to download the (few) official aarch64 builds that exist on the internet, at [Architecture Support](https://github.com/MassOS-Linux/Architecture-Support). Nevertheless, the installation process on Parallels (including installing Parallels tools) does not differ regardless of which architecture you are using.
 
 These instructions assume you already have Parallels installed. They also assume you have Parallels activated or are within the 14-day trial period, due to Parallels being paid software. The process of activating Parallels is outside the scope of this guide.
 
@@ -176,7 +176,7 @@ Lastly, head all the way down to **Boot Order**, and then select **Advanced**.
 
 ![](screenshot-pvm08.png)
 
-Change the BIOS mode trro **EFI 64-bit**. The default setting of Legacy BIOS is supported by MassOS, but using EFI will give you a more seamless experience, so is strongly recommended to use instead.
+Change the BIOS mode to **EFI 64-bit**. The default setting of Legacy BIOS is supported by MassOS, but using EFI will give you a more seamless experience, so is strongly recommended to use instead. Also note that this setting will not appear on Apple Silicon Macs, because aarch64 always boots always UEFI mode (Legacy BIOS is not supported by the architecture).
 
 ![](screenshot-pvm09.png)
 
