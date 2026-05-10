@@ -20,7 +20,7 @@ This architecture may sometimes be referred to as **ARM64** or **ARMv8**.
 - Devices relying on OS-provided **Device Tree Blobs (DTBs)** are not yet supported, however development work is ongoing to support them. Only systems which use standard ACPI protocols, or have a firmware-provided **DTB**, are currently supported (namely virtualization platforms and some **aarch64** workstation platforms).
 - Currently there are no regularly-provided **aarch64** builds of MassOS. This is primarily due to the MassOS maintainers lacking ownership of suitably powerful hardware for compiling **aarch64** builds. You're free to try [Building MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Building-MassOS) yourself if you do own such hardware and are up for the task!
 
-Only two **aarch64** builds have thus far been produced, and only one of them has been published on the internet. You can download this one from [here](https://dmassey.net/files/massos-aarch64/), if you (for example) wish to use it as a base system for your own builds.
+Only two official **aarch64** builds have thus far been produced by the MassOS developers, and only one of them has been published on the internet. You can download this one from [here](https://dmassey.net/files/massos-aarch64/), if you (for example) wish to use it as a base system for your own builds.
 
 # 32-bit Compatibility
 

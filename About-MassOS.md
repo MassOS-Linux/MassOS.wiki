@@ -17,6 +17,13 @@ See [Installing MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Installing-M
 
 ![](screenshot-massos-desktop-gnome.png)
 
+# Architecture Support
+MassOS primarily targets the **x86_64** (also known as **AMD64**, **x64** and **EM64T**) architecture, which is used by almost all PCs, laptops, 2-in-1s, tablets and gaming handhelds with Intel/AMD CPUs from the last ~15 years. MassOS aims for maximum compatibility for both old and new **x86_64** systems alike.
+
+MassOS has very-early-in-development and highly-experimental support for the **aarch64** (also known as **ARM64**) architecture. For more information, please see [Architecture Support](https://github.com/MassOS-Linux/MassOS/wiki/Architecture-Support).
+
+The MassOS Project does not support, and has no intent on supporting, legacy 32-bit architectures.
+
 # MassOS Naming
 For reference, and not a hard rule, but we would still appreciate you follow this if possible.
 

@@ -139,8 +139,8 @@ Once the installation of the Guest Additions is complete, the command execution 
 
 You must now reboot the virtual machine (you can do this simply by typing `systemctl reboot` in the terminal, or alternatively use the graphical user interface to restart the system as normal). After doing so, all host-guest interaction features should be functional. You can make the VM full screen by pressing **RightControl+F**, and the resolution of the VM should automatically adjust to fill your screen, for a fully immersive experience.
 
-# Installing MassOS on Parallels.
-**NOTE:** Intel-based Macs can only run x86_64 builds of MassOS under parallels, and Apple Silicon Macs can only run aarch64 builds. The aarch64 builds of MassOS aren't actively maintained. You can read more about aarch64 support, as well as how to download the (few) official aarch64 builds that exist on the internet, at [Architecture Support](https://github.com/MassOS-Linux/Architecture-Support). Nevertheless, the installation process on Parallels (including installing Parallels tools) does not differ regardless of which architecture you are using.
+# Installing MassOS on Parallels
+**NOTE:** Intel-based Macs can only run x86_64 builds of MassOS under Parallels, and Apple Silicon Macs can only run aarch64 builds. The aarch64 builds of MassOS aren't actively maintained. You can read more about aarch64 support, as well as how to download the (few) official aarch64 builds that exist on the internet, at [Architecture Support](https://github.com/MassOS-Linux/MassOS/wiki/Architecture-Support). Nevertheless, the installation process on Parallels (including installing Parallels tools) does not differ regardless of which architecture you are using.
 
 These instructions assume you already have Parallels installed. They also assume you have Parallels activated or are within the 14-day trial period, due to Parallels being paid software. The process of activating Parallels is outside the scope of this guide.
 
