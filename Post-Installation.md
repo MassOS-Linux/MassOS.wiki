@@ -35,17 +35,25 @@ You can type the following command to install Flatpak software:
 ```
 flatpak install <name of package>
 ```
+
 For example, to install LibreOffice:
 ```
 flatpak install org.libreoffice.LibreOffice
 ```
+
 To search for software, replace `install` with `search`:
 ```
 flatpak search <search term>
 ```
+
 To list installed software:
 ```
 flatpak list
+```
+
+To update all your installed Flatpak apps:
+```
+flatpak update
 ```
 
 ## AppImages
@@ -54,12 +62,14 @@ AppImages are Linux apps which bundle all their dependencies into a single porta
 Many popular projects including Kdenlive and Krita provide AppImages on their download pages. There are also hundreds of community-built AppImages for other popular applications like Atom, Arduino, Blender, Chromium, GIMP and many more available from [AppImageHub](https://appimage.github.io).
 
 After downloading an AppImage file, all you have to do is make it executable, and then run it. To make an AppImage executable, simply right click the file, go to "Permissions", and check "Allow this file to run as a program".
+
 ![](screenshot-appimage-properties.png)
 
 MassOS includes **FUSE 2** out of the box, which is required by AppImages, and unlike many other modern distros, the MassOS developers have no plans to remove or deprecate FUSE 2 support. This will ensure, even on the newest versions of MassOS, older AppImages will continue to run successfully.
 
 ## Homebrew
 [Homebrew](https://brew.sh) is a ports-like distribution-agnostic package manager which supports macOS and GNU/Linux.
+
 ### Installing Homebrew
 **NOTE**: Installing Homebrew takes around 700MB of disk space, excluding packages you might install with it later.
 
@@ -83,6 +93,7 @@ Alternatively, if your installation is **local** (not system-wide), run the foll
 ~/.linuxbrew/bin/brew shellenv >> ~/.bashrc
 source ~/.bashrc
 ```
+
 ### Using Homebrew
 To install a package:
 ```
@@ -108,6 +119,7 @@ For full/complete usage details, see the following commands:
 brew help
 man brew
 ```
+
 ## Snapd
 Canonical's distribution-independent package manager, **snapd**, is supported on MassOS, however it is not installed by default, due to its controversy within the GNU/Linux community. Nonetheless, it can provide easy access to some software packages unavailable through Flatpak. Furthermore, unlike Flatpak, snapd is not limited only to GUI applications - many command-line programs are distributed through snapd too.
 
@@ -130,6 +142,11 @@ sudo massos-snapd install
 You can check the install status of snapd by running the following command:
 ```
 sudo massos-snapd status
+```
+
+You can update all your installed snaps by running the following command:
+```
+sudo snap refresh
 ```
 
 ## MassOS Software Index
