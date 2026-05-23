@@ -128,6 +128,12 @@ The installation must have a unique machine-id, which distinguishes it from othe
 systemd-machine-id-setup
 ```
 
+## Generating SSH host keys.
+If you plan to use OpenSSH in any capacity, you must generate SSH host keys for the system. Do this by running the following command. The command is safe to run (and will produce no output) if the host keys already exist:
+```
+ssh-keygen -A
+```
+
 ## Setting the system locale and keyboard layout
 A list of locales can be found in the `/etc/locales` file. Edit this file using `nano` or `vim`, and uncomment the lines of any locales you need. Note that if you're a US user that only requires the `en_US.UTF-8` locale, you don't need to edit this file since `en_US.UTF-8` is uncommented by default.
 
