@@ -3,7 +3,7 @@ MassOS is an independent GNU/Linux operating system for laptops and desktops whi
 
 MassOS, by default, uses a themed Xfce desktop environment, which allows it to be light on system resources while still being visually appealing and fully functional.
 
-Unlike the vast majority of GNU/Linux distributions out there, MassOS is **completely independent** and **built from scratch**. This means it is free from being tied down to the workings and practises of existing distributions, and doesn't have to rely on other distributions to be able to provide and support newer versions of the most widely-used software on GNU/Linux systems. MassOS aims to provide the latest and greatest versions of software directly from upstream.
+Unlike the vast majority of GNU/Linux distributions out there, MassOS is **completely independent** and **built from scratch**. This means it is free from being tied down to the workings and practises of existing distributions, and doesn't have to rely on other distributions to be able to provide and support newer versions of the most widely-used software on GNU/Linux systems. MassOS aims to provide the latest and greatest versions of software, while remaining as close to upstream as possible (avoiding heavy use of downstream patches except where absolutely necessary).
 
 MassOS is also designed to be as easy and intuitive as possible to use and get familiar with, while still also providing flexibility and hackability for more experienced users of GNU/Linux operating systems. The MassOS project is also highly community-driven, and very open and welcoming to contributions.
 
