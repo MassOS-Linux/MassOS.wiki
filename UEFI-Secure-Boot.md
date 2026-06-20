@@ -14,6 +14,10 @@ Historically, secure boot support in MassOS had many limitations, however as of 
 - **Importing the MassOS secure boot certificate** (required read if you want to boot MassOS under UEFI secure boot).
 - **Signing custom kernel modules** (required read if you install any out-of-tree kernel modules on MassOS under UEFI secure boot).
 
+On **aarch64 (ARM64)** based systems, there is also the following limitation, which may make secure boot entirely unusable on some systems:
+
+- Systems that must load a **device tree blob**, using the `devicetree` command in GRUB (set by the `GRUB_DEVICETREE` option in `/etc/default/grub`), such as Snapdragon X laptops, are unsupported, because GRUB's upstream policy forbids the loading of DTBs under secure boot.
+
 # Disabling secure boot
 If you do not need or want secure boot enabled at all, this section describes how to disable it. If you instead want to use MassOS with secure boot ENABLED, then please disregard this section, and skip ahead to **Importing the MassOS secure boot certificate**.
 
