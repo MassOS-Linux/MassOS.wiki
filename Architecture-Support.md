@@ -10,7 +10,7 @@ This architecture may sometimes be referred to as **x64**, **AMD64** or **EM64T*
 - Legacy BIOS and UEFI are both supported boot methods.
 - Every build and/or release of MassOS will be provided for **x86_64**.
 
-All **x86_64** builds can be downloaded from [here](https://archive.massos.org/massos-builds/).
+All **x86_64** builds can be downloaded from [here](https://archive.massos.org/builds/x86_64/).
 
 ## aarch64
 This architecture may sometimes be referred to as **ARM64** or **ARMv8**.
@@ -22,7 +22,7 @@ This architecture may sometimes be referred to as **ARM64** or **ARMv8**.
 - Support for Windows-on-ARM (WoA) devices, such as Qualcomm Snapdragon X series laptops, is still WIP, but most development focus at the time of writing is on making this work. These machines require DTBs as described above, as well as some custom kernel parameters. To get audio working, non-Lenovo systems also currently require manually dumping firmware from a (dual-booted) Windows installation using the `qcom-firmware-extract` program. This article will be updated with more details about this once additional work and testing has been done by the MassOS developers.
 - Currently there are no regularly-provided **aarch64** builds of MassOS. This is primarily due to the MassOS maintainers lacking ownership of suitably powerful hardware for compiling **aarch64** builds. You're free to try [Building MassOS](https://github.com/MassOS-Linux/MassOS/wiki/Building-MassOS) yourself if you do own such hardware and are up for the task!
 
-Only a few official **aarch64** builds have thus far been produced by the MassOS developers. You can download them from [here](https://dmassey.net/files/massos-aarch64/), if you (for example) wish to use it as a base system for your own builds. Contributions are welcome!
+Only a few official **aarch64** builds have thus far been produced by the MassOS developers. You can download them from [here](https://archive.massos.org/builds/aarch64/), if you (for example) wish to use it as a base system for your own builds. Contributions are welcome!
 
 # 32-bit Compatibility
 

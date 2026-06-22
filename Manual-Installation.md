@@ -6,7 +6,7 @@ Manual installation is not recommended unless you need to tweak the installation
 ## Downloading The MassOS Rootfs
 MassOS was discontinued at the end of 2022, and the final "stable" version is **2022.10**, which can be downloaded from the [Releases](https://github.com/MassOS-Linux/MassOS/releases) page.
 
-As of early 2025, development was picked up and MassOS entered an experimental phase. If you want to try out MassOS today, **we strongly recommend using these, instead of the outdated 2022.10 version**. Experimental builds of MassOS can be downloaded from [here](https://dmassey.net/files/massos-experimental-builds/).
+As of early 2025, development was picked up and MassOS entered an experimental phase. If you want to try out MassOS today, **we strongly recommend using these, instead of the outdated 2022.10 version**. Experimental builds of MassOS can be downloaded from [here](https://archive.massos.org/builds/).
 
 Make sure you download the rootfs **.tar.zst** file as opposed to the ISO file if you want to install it manually.
 
