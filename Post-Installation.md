@@ -79,9 +79,11 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/in
 ```
 
 When prompted, type your user password and press enter. This will install Homebrew to the directory `/home/linuxbrew`. If you are not an administrator on the system, the script can instead install Homebrew under your home directory, but this is **NOT** recommended, as precompiled binary packages ("bottles") expect the standard `/home/linuxbrew` location, and installations outside of this prefix will require most packages to be compiled from source.
+
 ![](screenshot-brew-01.png)
 
 Press enter at the next confirmation prompt, and be patient. The installation may take some time.
+
 ![](screenshot-brew-02.png)
 
 Once the installation is finished, you'll need to set up the environment to be able to use Homebrew. Run the following commands (you may optionally omit the commands for shells you do not use, but we recommend at least running the command for Bash, which is the default shell on MassOS):
@@ -95,7 +97,7 @@ mkdir -p ~/.config/fish/conf.d && /home/linuxbrew/.linuxbrew/bin/brew shellenv f
 ```
 
 Alternatively, if your installation is **local** (unprivileged), run the following commands _instead of the ones above_:
-```
+```sh
 # For Bash:
 ~/.linuxbrew/bin/brew shellenv bash >> ~/.bashrc
 # For ZSH:
