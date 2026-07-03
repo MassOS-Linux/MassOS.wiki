@@ -68,52 +68,89 @@ After downloading an AppImage file, all you have to do is make it executable, an
 MassOS includes **FUSE 2** out of the box, which is required by AppImages, and unlike many other modern distros, the MassOS developers have no plans to remove or deprecate FUSE 2 support. This will ensure, even on the newest versions of MassOS, older AppImages will continue to run successfully.
 
 ## Homebrew
-[Homebrew](https://brew.sh) is a ports-like distribution-agnostic package manager which supports macOS and GNU/Linux.
+[Homebrew](https://brew.sh) is a ports-like package manager which supports macOS as well as almost any GNU/Linux distribution. It supports installing precompiled binary packages ("bottles"), precompiled graphical apps ("casks"), as well as automatically compiling from source any programs which do not have a binary package available.
 
 ### Installing Homebrew
-**NOTE**: Installing Homebrew takes around 700MB of disk space, excluding packages you might install with it later.
+**NOTE**: Installing Homebrew requires around 700MB of disk space, not including any packages you might later install with it.
 
 Homebrew can be installed on MassOS by running the following command in a terminal:
 ```
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
-When prompted, type your user password and press enter to perform a system-wide installation. If you are not an administrator on the system, the script will perform a local installation instead.
+
+When prompted, type your user password and press enter. This will install Homebrew to the directory `/home/linuxbrew`. If you are not an administrator on the system, the script can instead install Homebrew under your home directory, but this is **NOT** recommended, as precompiled binary packages ("bottles") expect the standard `/home/linuxbrew` location, and installations outside of this prefix will require most packages to be compiled from source.
 ![](screenshot-brew-01.png)
 
 Press enter at the next confirmation prompt, and be patient. The installation may take some time.
 ![](screenshot-brew-02.png)
 
-Once the installation is finished, you'll need to set up the environment to be able to use Homebrew. If your installation is **system-wide**, run the following two commands:
-```
-/home/linuxbrew/.linuxbrew/bin/brew shellenv | sudo tee /etc/profile.d/homebrew.sh
-source /etc/profile.d/homebrew.sh
-```
-Alternatively, if your installation is **local** (not system-wide), run the following two commands:
-```
-~/.linuxbrew/bin/brew shellenv >> ~/.bashrc
-source ~/.bashrc
+Once the installation is finished, you'll need to set up the environment to be able to use Homebrew. Run the following commands (you may optionally omit the commands for shells you do not use, but we recommend at least running the command for Bash, which is the default shell on MassOS):
+```sh
+# For Bash:
+/home/linuxbrew/.linuxbrew/bin/brew shellenv bash >> ~/.bashrc
+# For ZSH:
+/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh >> ~/.zshrc
+# For fish:
+mkdir -p ~/.config/fish/conf.d && /home/linuxbrew/.linuxbrew/bin/brew shellenv fish > ~/.config/fish/conf.d/linuxbrew.conf
 ```
 
-### Using Homebrew
-To install a package:
+Alternatively, if your installation is **local** (unprivileged), run the following commands _instead of the ones above_:
 ```
+# For Bash:
+~/.linuxbrew/bin/brew shellenv bash >> ~/.bashrc
+# For ZSH:
+~/.linuxbrew/bin/brew shellenv zsh >> ~/.zshrc
+# For fish:
+mkdir -p ~/.config/fish/conf.d && ~/.linuxbrew/bin/brew shellenv fish > ~/.config/fish/conf.d/linuxbrew.conf
+```
+
+Now Homebrew has been successfully installed, **you must restart your terminal session**, i.e. closing and restarting your terminal application, or logging out and logging back in if you are using a tty or are connected remotely via SSH.
+
+### Using Homebrew
+**NOTE:** Do **NOT** run `brew` commands with `sudo`. They should be run as your unprivileged user. If there are multiple users on your system, only the user who originally installed Homebrew can install/manage Homebrew packages. Other users should instead install their own local copy of Homebrew (described above as an "unprivileged" installation).
+
+**NOTE:** If a program is installed with `brew`, it will take priority in your PATH over any existing system-installed copy (i.e. if the program is built in to MassOS). As such, we recommend checking if the program you want to install is already included on MassOS, and if so, seeing if the system-installed copy suits your needs without needing to also install it from Homebrew. Furthermore, the MassOS developers **strongly discourage** installing **GCC** from Homebrew (even if the official Homebrew documentation recommends it), because overriding MassOS's compiler with Homebrew's compiler can cause unexpected runtime issues.
+
+To install a package, run:
+```sh
 brew install <package-name>
+```
+
+For example:
+```
 brew install docker
 ```
-To update packages:
+
+To update packages, run:
 ```
 brew update
 ```
-To search for a package:
+
+To search for a package, run:
 ```
 brew search <search-query>
+```
+
+For example:
+```
 brew search docker
 ```
-To remove a package:
+
+To list all installed packages, run:
+```
+brew list
+```
+
+To uninstall a package:
 ```
 brew uninstall <package-name>
+```
+
+For example:
+```
 brew uninstall docker
 ```
+
 For full/complete usage details, see the following commands:
 ```
 brew help
