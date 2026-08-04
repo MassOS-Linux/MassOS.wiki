@@ -72,11 +72,11 @@ Use either of the above sets of commands, depending on which filesystem you are 
 ## Installing the base system
 Run this command to install the base system onto your MassOS partition:
 ```
-sudo tar -xpf massos-<VERSION>-rootfs-x86_64-<VARIANT>.tar.zst -C /mnt/massos
+sudo tar -xpf "massos-<VERSION>-rootfs-<ARCH>-<VARIANT>.tar.zst" -C /mnt/massos
 ```
-**NOTE:** Make sure you replace the angled bracket fields with the actual version of MassOS you are installing. For example:
+**NOTE:** Make sure you replace the angled bracket fields with the actual version of MassOS you are installing as well as your CPU architecture. For example:
 ```
-sudo tar -xpf massos-experimental-20250824-rootfs-x86_64-xfce.tar.zst -C /mnt/massos
+sudo tar -xpf "massos-experimental-20250824-rootfs-x86_64-xfce.tar.zst -C /mnt/massos
 ```
 
 ## Generating the /etc/fstab file
@@ -173,11 +173,11 @@ A combination of letters, numbers and symbols, and 8+ characters is recommended 
 ## Adding a new user
 Adding a separate user is strongly recommended for desktop use since logging in as root means that a single bad action could cause irreversable damage to your system. Add a user (who will by default be an administrator of the system) with the following command:
 ```
-useradd -c "<Your Full Name Here>" -mG wheel,lpadmin -s /usr/bin/bash <your-username>
+useradd -c "<Your Full Name Here>" -G wheel -ms /usr/bin/bash <your-username>
 ```
 Replacing the angled bracket fields as appropriate, for example:
 ```
-useradd -c "John Smith" -mG wheel,lpadmin -s /usr/bin/bash john
+useradd -c "John Smith" -G wheel -ms /usr/bin/bash john
 ```
 Now set up the password for the new user:
 ```
@@ -187,6 +187,8 @@ Again, for example:
 ```
 passwd john
 ```
+
+If you later wish to add additional users to the system, simply repeat the above commands. Omit `-G wheel` if you do not want them to be administrators of the system. If you still want them to be able to manage network connections and/or printers despite being unpriveleged, then replace `wheel` with `netdev` or `lpadmin` respectively, or `netdev,lpadmin` (comma-separasted) for both.
 
 ## Generating the initramfs
 An initramfs is a temporary filesystem used to load any necessary drivers and mount the real root filesystem. Generate an initramfs by running this command:
@@ -221,6 +223,8 @@ Alternatively (or as well as), you can install GRUB to the fallback location, `E
 grub-install --target=x86_64-efi --removable
 ```
 
+**NOTE:** If you are installing onto an **aarch64** host system as opposed to **x86_64**, you must replace the `--target=x86_64-efi` parameter with `--target=arm64-efi` in the above command(s).
+
 ### Note on UEFI Secure Boot
 MassOS supports UEFI Secure Boot, but you will need to import the MassOS secure boot certificate into your firmware before you can boot MassOS under secure boot. It may be easier to just disable secure boot outright if you don't need it. See [UEFI Secure Boot](https://github.com/MassOS-Linux/MassOS/wiki/UEFI-Secure-Boot) for in-depth information on this, including how to disable secure boot, and how to import the MassOS certificate into your firmware. The aforementioned article also contains important considerations to be aware of when using MassOS with secure boot.
 
@@ -240,7 +244,7 @@ mountpoint -q /sys/firmware/efi/efivars && umount /sys/firmware/efi/efivars
 ```
 Exit the chroot:
 ```
-exit
+exit 0
 ```
 Now, unmount the filesystems:
 ```
