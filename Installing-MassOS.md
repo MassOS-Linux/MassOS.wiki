@@ -256,23 +256,25 @@ You may freely use the live system to try out MassOS and see if it is right for 
 
 ![](screenshot-installer-disk-setup-3.png)
 
-8. You will be given a final confirmation warning before the installation starts. Answer "Yes" to continue.
+8. You will be given a final confirmation warning before the disk is erased and partitioned. Answer "Yes" to continue.
 
 ![](screenshot-installer-disk-setup-4.png)
 
-9. The installation process should only take a few minutes to complete. Be patient and do NOT close the dialog box during this process!
+9. You will be asked whether or not you wish to enable disk encryption for the installation using LUKS. An overview of the advantages and disadvantages of disk encryption can be found [here](https://go.dmassey.net/of5). Answering "Yes" will prompt you to enter a passphrase which will later need to be entered on every boot. If you are unsure (and want to keep things simple), answer "No" here.
+
+10. The installation will now start. Depending on how powerful your machine is, it could take anywhere from 30 seconds to several minutes. Please be patient, and do NOT close the dialog box during this process!
 
 ![](screenshot-installer-progress.png)
 
-10. After the installation completes, the system will be automatically configured as necessary. This may take a while. An initramfs also has to be generated during this stage, which is required to boot the system. So be patient while this takes place, and again, do NOT close the dialog box! Also be aware that it is normal for the progress bar to remain at 0% and not make any visual progress. This is normal behaviour, due to the fact that it is not possible to capture a progress report of this stage. So again, just be patient.
+11. After the installation completes, the system will be automatically configured as necessary. This may take a while. An initramfs also has to be generated during this stage, which is required to boot the system. So be patient while this takes place, and again, do NOT close the dialog box! Also be aware that it is normal for the progress bar to remain at 0% and not make any visual progress. This is normal behaviour, due to the fact that it is not possible to capture a progress report of this stage. So again, just be patient.
 
 ![](screenshot-installer-initramfs.png)
 
-11. If your system is booted in UEFI mode, you will be asked whether you are installing MassOS to an internal or a removable disk. Unless you are making a portable installation on a removable drive, you should select the "Internal" option, which is the default. For more information about this, as well as the rationale behind why this option is included in the installer, please read [this section in the osinstallgui FAQ](https://github.com/DanielMYT/osinstallgui/blob/main/FAQ.md#why-am-i-asked-about-installing-grub-in-internal-or-removable-mode).
+12. If your system is booted in UEFI mode, you will be asked whether you are installing MassOS to an internal or a removable disk. Unless you are making a portable installation on a removable drive, you should select the "Internal" option, which is the default. For more information about this, as well as the rationale behind why this option is included in the installer, please read [this section in the osinstallgui FAQ](https://github.com/DanielMYT/osinstallgui/blob/main/FAQ.md#why-am-i-asked-about-installing-grub-in-internal-or-removable-mode).
 
 ![](screenshot-installer-bootloader.png)
 
-12. After completing the installation, this message will be shown, and you will be given the option to either shut down the system now, to allow you to boot into your new installation immediately, or continue testing the live environment before rebooting into your new installation.
+13. After completing the installation, this message will be shown, and you will be given the option to either shut down the system now, to allow you to boot into your new installation immediately, or continue testing the live environment before rebooting into your new installation.
 
 ![](screenshot-installer-finished.png)
 
