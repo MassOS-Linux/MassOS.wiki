@@ -1,6 +1,49 @@
 # Post-Installation Guide
 This article aims to give you some information on what to do after installing MassOS and how to make the most out of your new system.
 
+# Adding Additional Users
+If you wish to add additional user accounts to the system, you can broadly do so by using the following command:
+```sh
+useradd -m <username>
+```
+
+Replacing the angled bracket field with the username of the new user. Please note that the username can only contain lowercase alphanumeric characters. No spaces nor special characters are allowed.
+
+If you wish to specify a full name for the user, then add the `-c "<Full Name>"` option to the above command. The full name, unlike the username, can contain uppercase characters, spaces and special characters.
+
+If you wish to make the user an administrator of the system (similar to the primary user), then add `-G wheel` to the above command, to add the user to the `wheel` system group. Administrators can elevate privileges by using the `sudo` and `pkexec` commands. Some alternative groups can be used instead if you wish to allow the user to manage certain services without being a full system administrator. These include `lpadmin`, for managing printers, and `netdev`, for managing network connections. You can substitute `wheel` with one or both of them if desired. Multiple groups can be combined with a comma, for example `-G lpadmin,netdev`. These groups are **only** needed if the user is not in the `wheel` group. Users in the `wheel` group are considered full system administrators, and thus can manage the aforementioned services **without** needing to alsco be in any of the supplimentary groups.
+
+If you wish to make the user's default shell **ZSH** or **Fish** instead of **Bash**, then add the `-s /usr/bin/zsh` OR `-s /usr/bin/fish` option to the above command as necessary. When this option is omitted, Bash is used as the default shell (`/usr/bin/bash`), so if Bash is desired, the `-s` option does not need to be passed. Note that (unlike some other distributions) `/usr/bin/` is used as the command prefix instead of `/bin/`. This is due to the fact that MassOS uses a merged-usr filesystem heirarchy, where `/bin` and `/lib` are symlinks to their counterparts under `/usr/`.
+
+Combining all of the previously outlined options, here are some example command usages:
+```sh
+# Create a user named 'Alex Smith' who will be an administrator of the system:
+useradd -c "Alex Smith" -G wheel -m alex
+# Create a user named 'Sam Johnson' who is not a system administrator but may still manage printing and networking, and prefers the ZSH shell:
+useradd -c "Sam Johnson" -G lpadmin,netdev -s /usr/bin/zsh -m sam
+# Create an unprivileged user with the username 'someone', who doesn't wish to have a full name, and prefers the Fish shell:
+useradd -s /usr/bin/fish -m someone
+```
+
+After creating a new user, their account will be **locked** by default. To unlock it, you must set a password, which you can do with the following command:
+```
+passwd <username>
+```
+
+Again replacing the angled bracket placeholder with the actual username, matching whatever you used with the `useradd` command, for example:
+```
+passwd sam
+```
+
+If the account will be given someone other than you (who was the account creator), then it is in your best interest to generate a random secure one-time password to be set for the account. If you're unsure of a suitable password, you can generate one by running the command `pwmake 64`. Then, provide this temporary password to the user. Inform them that they can change their password after logging in for the first time by running the command:
+```
+passwd
+```
+
+This is without any additional parameters (which defaults the target user to the current user as opposed to whichever user is specified as the argument).
+
+Finally, it should be noted that the `useradd` command automatically copies all files and directories from the `/etc/skel` directory into the new user's home directory. Thus, this is the directory you can modify if you wish to change or add to such files.
+
 # Installing Software
 There are multiple ways you can install software on MassOS. Some of these are described in this article.
 
