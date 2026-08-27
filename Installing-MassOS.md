@@ -11,7 +11,7 @@ Before installing, you may wish to read [About MassOS](https://github.com/MassOS
 - **2GB** of RAM.
 - **4GB** USB flash drive (for live environment and installer).
 - **1024x720** or higher screen resolution.
-- **Legacy BIOS** or **UEFI** boot mode.
+- **UEFI** or **Legacy BIOS** boot mode.
 
 **NOTE:** If you intend to install MassOS in a virtual machine (VM), using software such as **VMware** or **VirtualBox**, please see the complementary [MassOS on Virtual Machines](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-on-Virtual-Machines) page. This contains detailed information on which VM software is supported, and how to correctly set up and configure the virtual machine for MassOS.
 
