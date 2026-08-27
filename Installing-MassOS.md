@@ -39,6 +39,12 @@ The following virtual GPUs (used by various VM programs) are supported on MassOS
 - VMware SVGA
   - Used by VirtualBox and VMware. Supports 3D acceleration if enabled in the VM's settings.
 
+The following GPUs are supported on **aarch64** platforms:
+
+- Integrated GPUs of most ARM SOCs.
+- AMD and NVIDIA discrete GPUs (as previously outlined).
+  - Note that Intel discrete GPUs are **NOT** (currently) supported on **aarch64** platforms.
+
 Please refer to the following articles for more in-depth information about the respective GPUs:
 
 - NVIDIA GPUs: [Using NVIDIA GPUs](https://github.com/MassOS-Linux/MassOS/wiki/Using-NVIDIA-GPUs)
