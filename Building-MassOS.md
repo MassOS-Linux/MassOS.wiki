@@ -34,10 +34,10 @@ This table lists various CPUs, and how long the **Stage 2** build process took t
 
 | CPU | System Model | RAM | Storage | Stage 2 Build Time | Additional Notes |
 |---|---|---|---|---|---|
-| Intel Core i7-7700 (4.2 GHz, 8 threads) | HP EliteDesk 800 G3 DM 65W | 16GB (2*8GB) DDR4-2400MT/s | Micron 2400 (NVMe SSD) | **8 Hours, 43 Minutes** | N/A |
-| AMD Ryzen 9 7940HS (5.2 GHz, 16 threads) | GEEKOM AE7 | 32GB (2*16GB) DDR5-5600MT/s | Kingston OM8PGP4 (NVMe SSD) | **4 Hours, 37 Minutes** | N/A |
-| AMD Ryzen 9 7900X (5.6 GHz, 24 threads) | ASUS ROG Strix X670E-A Gaming WiFi | 96GB (2*48GB) DDR5-6000MT/s | Seagate Firecuda 530 (NVMe SSD) | **3 Hours, 4 Minutes** | N/A |
-| AMD Ryzen 9 9950X (5.7 GHz, 32 threads) | ASUS ROG Strix X670E-A Gaming WiFi | 96GB (2*48GB) DDR5-6000MT/s | Seagate Firecuda 530 (NVme SSD) | **2 Hours, 5 Minutes** | N/A |
+| Intel Core i7-7700 (4.2 GHz, 4C/8T) | HP EliteDesk 800 G3 DM 65W | 16GB (2*8GB) DDR4-2400MT/s | Micron 2400 (NVMe SSD) | **8 Hours, 43 Minutes** | N/A |
+| AMD Ryzen 9 7940HS (5.2 GHz, 8C/16T) | GEEKOM AE7 | 32GB (2*16GB) DDR5-5600MT/s | Kingston OM8PGP4 (NVMe SSD) | **4 Hours, 37 Minutes** | N/A |
+| AMD Ryzen 9 7900X (5.6 GHz, 12C/24T) | ASUS ROG Strix X670E-A Gaming WiFi | 96GB (2*48GB) DDR5-6000MT/s | Seagate Firecuda 530 (NVMe SSD) | **3 Hours, 4 Minutes** | N/A |
+| AMD Ryzen 9 9950X (5.7 GHz, 16C/32T) | ASUS ROG Strix X670E-A Gaming WiFi | 96GB (2*48GB) DDR5-6000MT/s | Seagate Firecuda 530 (NVme SSD) | **2 Hours, 5 Minutes** | N/A |
 
 # How to build MassOS
 Now you've read the above notices and are fully aware of what you're getting yourself into, you can proceed with building MassOS.
