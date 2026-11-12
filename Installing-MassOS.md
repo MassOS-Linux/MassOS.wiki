@@ -127,7 +127,7 @@ Wait patiently while the flash process completes.
 After the flash completes, you can close **balenaEtcher** and disconnect the USB flash drive from the computer. It will now be ready to use - so proceed to **Booting the live environment below**.
 
 ## macOS
-**NOTE:** While the ISO image can be written to a USB flash drive using any Apple Mac computer, MassOS itself can only be installed on **Intel-based** Macs. All Macs released after 2020 are based on **Apple Silicon** instead of Intel, which MassOS cannot be installed onto.
+**NOTE:** While the ISO image can be written to a USB flash drive using any Apple Mac computer, MassOS itself can only be installed on **Intel-based** Macs. All Macs released after 2020 use **Apple Silicon** chips instead of Intel, which MassOS is incompatible with. Alternatively, **aarch64** builds of MassOS can still be run with virtualization on Apple Silicon - see [MassOS on Virtual Machines](https://github.com/MassOS-Linux/MassOS/wiki/MassOS-on-Virtual-Machines) for more information.
 
 The **balenaEtcher** utility can be used to write the ISO image to a USB flash drive under macOS. Head to [the balenaEtcher website](https://etcher.balena.io), scroll down to the **Downloads** section, and then select the appropriate version for your Mac.
 
