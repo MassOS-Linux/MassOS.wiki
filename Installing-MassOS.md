@@ -44,7 +44,7 @@ The following GPUs are supported on **aarch64** platforms:
 
 - Integrated GPUs of most ARM SOCs.
 - AMD and NVIDIA discrete GPUs (as previously outlined).
-  - Please be aware that Intel discrete GPUs are **NOT** supported on **aarch64** platforms. This is due to Intel's drivers containing code specific to the x86_64 architecture which cannot be compiled for aarch64.
+  - Please be aware that Intel discrete GPUs are **NOT** supported on **aarch64** platforms. This is due to [Intel's drivers using x86_64 specific code](https://github.com/intel/media-driver/issues/1903), not a MassOS-specific limitation.
 
 Please refer to the following articles for more in-depth information about the respective GPUs:
 
